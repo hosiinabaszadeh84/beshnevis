@@ -116,10 +116,13 @@ def init_db():
             c.execute("INSERT OR IGNORE INTO plans VALUES (?,?,?,?,1)", (code, title, price, descr))
         ac, ap = os.getenv("ADMIN_CONTACT"), os.getenv("ADMIN_PASSWORD")
         if ac and ap:
-            row = c.execute("SELECT id FROM users WHERE contact=?", (norm_contact(ac),)).fetchone()
+            row = c.execute("SELECT id,password_hash FROM users WHERE contact=?", (norm_contact(ac),)).fetchone()
             if not row:
                 c.execute("INSERT INTO users(name,contact,password_hash,is_admin,created_at) VALUES (?,?,?,?,?)",
                           ("مدیر", norm_contact(ac), hash_pw(ap), 1, iso(now())))
+            elif not check_pw(ap, row["password_hash"]):
+                # رمز محیطی منبع حقیقت مدیر است؛ تغییرش در Render باید روی حساب موجود هم اعمال شود.
+                c.execute("UPDATE users SET is_admin=1,password_hash=? WHERE id=?", (hash_pw(ap), row["id"]))
             else:
                 c.execute("UPDATE users SET is_admin=1 WHERE id=?", (row["id"],))
 
