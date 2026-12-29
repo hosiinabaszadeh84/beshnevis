@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ویس‌نویس — تبدیل صوت و ویدیو به متن با سرعت ۱۲ برابر پخش</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lalezar@5.0.0/index.css">
+<style>
+:root{--night:#0C0F3D;--lapis:#2A2BD9;--flame:#FF6A2B;--saffron:#FFC43D;--firooz:#3EE8C5;--paper:#F4F5FC;--muted:#575B82;--line:rgba(12,15,61,.14);
+--display:'Lalezar','Vazirmatn',Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--paper);color:var(--night);line-height:1.9;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+[hidden],.hidden{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--firooz);outline-offset:3px}
+h1,h2,h3,.display{font-family:var(--display);font-weight:400;line-height:1.35}
+h2{font-size:clamp(2.3rem,5.4vw,4.2rem)}
+main{overflow-x:clip}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:80px}
+
+.btn{display:inline-flex;text-align:center;align-items:center;justify-content:center;gap:10px;padding:13px 28px;border-radius:999px;font-weight:800;transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+.btn:active{transform:translateY(3px)!important;box-shadow:none!important}
+.btn:hover{transform:translateY(-2px)}
+.b-flame{background:var(--flame);color:var(--night);box-shadow:0 5px 0 #B73F0C}
+.b-saffron{background:var(--saffron);color:var(--night);box-shadow:0 5px 0 #B98400}
+.b-night{background:var(--night);color:#fff;box-shadow:0 5px 0 #000}
+.b-ghost{border:2px solid currentColor}
+.b-ghost:hover{background:rgba(255,255,255,.1)}
+.acts .btn{white-space:nowrap}
+.b-sm{padding:8px 18px;font-size:.85rem}
+.full{width:100%}
+
+/* header */
+header{position:fixed;inset:12px 0 auto;z-index:40}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:999px;padding:8px 22px 8px 9px;box-shadow:0 10px 35px -12px rgba(5,6,35,.45)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.6rem;line-height:1}
+.eq{display:flex;align-items:center;gap:3px;height:22px}
+.eq i{width:4px;border-radius:4px;background:var(--lapis);height:45%}
+.eq i:nth-child(2){height:100%;background:var(--flame)}.eq i:nth-child(3){height:70%}
+nav{display:flex;gap:28px;font-size:.9rem;font-weight:600}
+nav a:hover{color:var(--lapis)}
+.acts{display:flex;align-items:center;gap:12px}
+#btn-mobile-menu{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem;line-height:1}
+#mobile-menu{margin-top:8px;background:#fff;border-radius:24px;padding:14px 24px;box-shadow:0 20px 40px -12px rgba(5,6,35,.4)}
+#mobile-menu a,#mobile-menu button{display:block;width:100%;text-align:right;padding:9px 0;font-weight:700}
+#nav-user-avatar,#dash-avatar{display:grid;place-items:center;border-radius:50%;background:var(--flame);font-weight:900;flex:none}
+#nav-user-avatar{width:28px;height:28px;font-size:.8rem}
+#btn-open-dashboard{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem}
+
+/* hero */
+.hero{background:radial-gradient(90% 65% at 50% 8%,#4546F0 0%,var(--lapis) 35%,var(--night) 100%);color:#fff;text-align:center;padding:112px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.7rem,min(9.2vw,12.5vh),7rem);line-height:1.22;text-wrap:balance}
+.hero h1 span{display:block}
+.hero p{max-width:660px;margin:10px auto 24px;color:#D5D7FF;font-size:1.06rem}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.gift{margin-top:16px;font-size:.85rem;color:var(--firooz);font-weight:700}
+.machine{position:relative;height:170px;margin-top:32px;direction:ltr;border-block:1px solid rgba(255,255,255,.18);background:rgba(5,6,40,.35)}
+#hero-wave{position:absolute;left:0;top:0;width:50%;height:100%}
+.words{position:absolute;right:0;top:0;width:50%;height:100%;display:flex;direction:rtl;justify-content:flex-end;align-items:center;gap:.45em;overflow:hidden;white-space:nowrap;font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.8rem);padding-left:70px;-webkit-mask-image:linear-gradient(to right,#000 65%,transparent);mask-image:linear-gradient(to right,#000 65%,transparent)}
+.words span{flex:none;animation:ink .45s ease-out}
+@keyframes ink{from{opacity:0;color:var(--flame);transform:translateX(-24px)}}
+.head{position:absolute;left:50%;top:50%;translate:-50% -50%;width:112px;height:112px;border-radius:50%;background:var(--flame);color:var(--night);display:grid;place-items:center;font-family:var(--display);font-size:2.7rem;box-shadow:0 0 0 10px rgba(255,106,43,.22),0 0 70px rgba(255,106,43,.75)}
+.head::before{content:'';position:absolute;left:50%;top:-50px;bottom:-50px;width:2px;background:var(--flame);z-index:-1}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 56px;padding:26px 20px 30px;font-size:.9rem;color:#C5C8FF}
+.facts b{font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--saffron);margin-left:8px;vertical-align:middle}
+
+/* format tape */
+.tape{background:var(--saffron);direction:ltr;overflow:hidden;padding:10px 0;transform:rotate(-1.6deg) scale(1.03);position:relative;z-index:2;margin:-18px 0}
+.track{display:flex;width:max-content;animation:roll 30s linear infinite}
+.tape:hover .track,.tape:focus-within .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.track button{font-weight:900;font-size:1.15rem;padding:0 22px;display:flex;gap:44px;align-items:center}
+.track button::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--night)}
+.track button:hover{color:var(--lapis)}
+
+/* speed */
+.speed{background:var(--night);color:#fff;padding:120px 0 100px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split>*{min-width:0}
+.speed p.lead{color:#BFC2F0;margin:14px 0 28px;max-width:540px}
+.photo{border-radius:220px 220px 28px 28px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.ribbon img{object-position:62% center}
+.pick{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+#speed-input-label{font-family:var(--display);font-size:2.4rem;color:var(--saffron);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:rgba(255,255,255,.14);margin:10px 0 30px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--saffron);border:7px solid #fff}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--saffron);border:6px solid #fff}
+.lane{margin-bottom:18px}
+.lane .pick{font-size:.9rem;margin-bottom:6px}
+.rail{height:16px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden}
+.rail i{display:block;height:100%;border-radius:9px;background:#6D71B8}
+#race-bar-visnevis{background:linear-gradient(to left,var(--flame),var(--saffron))}
+.saved{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:30px}
+#time-saved{font-family:var(--display);font-size:1.6rem;color:var(--firooz)}
+
+/* demo */
+.demo{padding:110px 0}
+.title{text-align:center;margin-bottom:36px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chips button{padding:8px 20px;border-radius:999px;font-weight:700;border:2px solid var(--line);font-size:.92rem}
+.chips button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.studio{display:grid;grid-template-columns:5fr 7fr;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -35px rgba(30,32,140,.45)}
+.studio>*{min-width:0}
+.deck{background:var(--night);color:#fff;padding:28px;display:flex;flex-direction:column;gap:20px}
+.deck .shot{border-radius:18px;overflow:hidden;aspect-ratio:16/9}
+.shot img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#demo-clock{font-weight:900;font-size:1.4rem;font-variant-numeric:tabular-nums;color:var(--saffron)}
+#vu-canvas{width:100%;height:80px;display:block}
+.prog{height:5px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden}
+#demo-bar{height:100%;width:0;background:var(--flame);transition:width .3s}
+#btn-demo-reset{border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 18px;font-weight:700;flex:none}
+.check{display:flex;gap:10px;align-items:center;font-size:.85rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--flame)}
+.sheet{padding:28px 34px;display:flex;flex-direction:column}
+.tools{display:flex;gap:6px}
+.tools button{font-weight:800;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.tools button:hover{background:var(--night);color:#fff}
+.sheet-head{padding-bottom:16px;border-bottom:2px solid var(--night);flex-wrap:wrap}
+#transcript-sheet{flex:1;min-height:320px;max-height:380px;overflow-y:auto;padding-top:18px;font-size:1.08rem;line-height:2.3}
+.line{display:flex;gap:14px;margin-bottom:14px}
+.line time{color:var(--lapis);font-weight:900;font-size:.8rem;direction:ltr;margin-top:7px;font-variant-numeric:tabular-nums}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--flame);vertical-align:middle;margin-right:5px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.empty{color:var(--muted);text-align:center;padding:90px 10px}
+#demo-done-strip{margin-top:14px;background:#E2FBF4;border-radius:18px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-weight:700;font-size:.88rem}
+
+/* capabilities */
+.caps{padding:0 0 110px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:40px}
+.tile{border-radius:30px;padding:34px;position:relative;overflow:hidden}
+.tile h3{font-size:2rem;margin-bottom:8px}
+.t1{grid-column:span 4;background:var(--lapis);color:#fff;min-height:300px}
+.t2{grid-column:span 2;background:var(--flame);display:flex;flex-direction:column;justify-content:space-between}
+.t3{grid-column:span 3;background:var(--firooz)}
+.t4{grid-column:span 3;background:#fff;border:2px solid var(--night)}
+.huge{font-family:var(--display);font-size:8rem;line-height:1}
+.infinity{position:absolute;left:28px;bottom:-35px;font-size:15rem;line-height:1;color:var(--saffron);font-weight:100}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;direction:ltr;justify-content:flex-end}
+.tags span{border:1.5px solid var(--night);border-radius:999px;padding:1px 12px;font-weight:800;font-size:.76rem}
+.voice{display:flex;gap:10px;margin-top:10px;font-size:.88rem;align-items:center}
+.voice b{background:var(--saffron);border-radius:999px;padding:0 12px;flex:none}
+.voice:last-child b{background:var(--firooz)}
+.filecheck{margin-top:26px;text-align:center}
+.filecheck button{color:var(--night);max-width:100%}
+.cases{margin-top:100px}
+.cases h2{text-align:center}
+.stage{display:grid;grid-template-columns:7fr 5fr;gap:44px;margin-top:40px;align-items:center}
+.stage h3{font-size:2.3rem;margin-bottom:14px}
+.stage p{color:var(--muted)}
+.flow{list-style:none}
+.flow li{border-radius:22px;padding:14px 24px;background:#fff;position:relative;font-weight:800}
+.flow li+li{margin-top:26px}
+.flow li+li::before{content:'↓';position:absolute;top:-29px;right:30px;color:var(--lapis)}
+.flow small{display:block;font-weight:500;color:var(--muted)}
+.flow li:last-child{background:var(--night);color:#fff}
+.flow li:last-child small{color:var(--firooz)}
+
+/* pricing */
+.pricing{background:linear-gradient(var(--night),#1B1C8C);color:#fff;padding:110px 0 120px}
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:20px;align-items:center;margin-top:30px}
+.plan{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:34px 30px}
+.plan h3{font-size:2.1rem}
+.price{margin:16px 0 4px;font-weight:700}
+.price b{display:block;white-space:nowrap;font-family:var(--display);font-weight:400;font-size:2.5rem;line-height:1.5}
+.note{font-size:.82rem;opacity:.75}
+.plan ul{list-style:none;margin:24px 0 30px;font-size:.92rem}
+.plan li{display:flex;gap:10px;margin-bottom:8px}
+.plan li::before{content:'✓';font-weight:900;color:var(--firooz)}
+.plan.hot{background:var(--paper);color:var(--night);padding-block:52px;box-shadow:0 0 0 6px var(--saffron),0 40px 90px -20px rgba(255,196,61,.45)}
+.hot li::before{color:var(--lapis)}
+.badge{display:inline-block;background:var(--flame);border-radius:999px;padding:1px 14px;font-size:.8rem;font-weight:900;margin-bottom:10px}
+.plan .btn-ghost,.plan .b-ghost{width:100%}
+
+/* closing + footer */
+.closing{background:var(--flame);text-align:center;padding:90px 20px}
+.closing h2{margin-bottom:24px}
+footer{background:var(--night);color:#BFC2F0;padding:34px 0;font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+
+/* modals + toast */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(8,10,45,.72);backdrop-filter:blur(8px);overflow-y:auto}
+.box{background:#fff;border-radius:30px;padding:30px;width:min(460px,100%);position:relative}
+.close{position:absolute;top:18px;left:18px;width:36px;height:36px;border-radius:50%;background:var(--paper);font-size:1.3rem}
+.box h3{font-size:1.55rem;padding-left:44px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.8rem;font-weight:700}
+.field input,.field select{width:100%;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper)}
+.err{color:#C0330A;font-size:.8rem;font-weight:700;margin-bottom:10px}
+#toast-container{position:fixed;bottom:20px;left:20px;right:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+.toast{background:var(--night);color:#fff;border:2px solid var(--firooz);border-radius:999px;padding:8px 20px;font-size:.85rem;font-weight:700;transition:opacity .25s}
+
+@media(max-width:920px){
+nav,.hide-m{display:none}
+#btn-mobile-menu{display:block}
+.split,.studio,.stage{grid-template-columns:1fr}
+.photo{max-width:440px;width:100%;margin-inline:auto}
+.plans{grid-template-columns:1fr;max-width:460px;margin-inline:auto;margin-top:30px}
+.t1,.t2,.t3,.t4{grid-column:span 6}
+}
+@media(max-width:560px){
+.hero{padding-top:120px}
+.machine{height:140px}
+.head{width:80px;height:80px;font-size:2rem}
+.words{padding-left:48px}
+.facts{flex-direction:column;gap:4px}
+.speed,.demo,.pricing{padding-block:80px}
+.sheet,.deck,.tile{padding:22px}
+.acts{gap:8px}.acts .b-night{padding-inline:11px;font-size:.72rem}
+.logo{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.tape{overflow-x:auto}
+}
+</style>
+
+<style>
+.offline-sec{background:var(--night);color:#fff;padding:84px 0;position:relative;overflow:hidden}
+.offline-sec .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.offline-kicker{display:inline-block;background:rgba(62,232,197,.16);color:var(--firooz);border:1px solid rgba(62,232,197,.45);
+ border-radius:99px;padding:5px 16px;font-weight:700;font-size:14px}
+.offline-sec h2{font-family:var(--display);font-size:clamp(30px,5vw,52px);line-height:1.35;margin:16px 0 10px}
+.offline-sec h2 em{font-style:normal;color:var(--saffron)}
+.offline-lead{font-size:clamp(16px,2.2vw,20px);line-height:2;color:#D9DCFF;max-width:760px}
+.offline-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;margin-top:36px}
+.offline-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.offline-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;line-height:1.9}
+.offline-card b{color:var(--firooz);display:block;font-size:17px;margin-bottom:4px}
+.offline-scenes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.offline-scenes span{background:rgba(255,196,61,.14);border:1px solid rgba(255,196,61,.4);color:var(--saffron);
+ border-radius:99px;padding:6px 16px;font-size:14px}
+.offline-img{border-radius:24px;min-height:380px;position:relative;overflow:hidden;margin:0;
+ border:1px solid rgba(255,255,255,.18)}
+.offline-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.offline-img figcaption{position:absolute;inset-inline:18px;bottom:18px}
+.offline-img figcaption{background:rgba(12,15,61,.82);border-radius:14px;padding:10px 16px;line-height:1.9;font-size:15px}
+.platforms{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+.platform-badge{background:var(--firooz);color:var(--night);font-weight:800;border-radius:14px;padding:12px 22px}
+.waitlist{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.06);
+ border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 18px}
+.waitlist input{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.08);color:#fff;min-width:210px}
+.waitlist input::placeholder{color:#B9BDF2}
+.waitlist button{font:inherit;font-weight:700;background:var(--flame);color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+.offline-faq{margin-top:34px;display:grid;gap:10px}
+.offline-faq details{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:14px 18px;line-height:2}
+.offline-faq summary{cursor:pointer;font-weight:700}
+.download-sec{background:var(--night);color:#fff;padding:64px 0}
+.download-sec .wrap{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.download-sec h2{font-family:var(--display);font-size:clamp(28px,4.5vw,44px);line-height:1.4;margin:0 0 10px}
+.download-sec p{line-height:2;color:#D9DCFF}
+.download-sec figure{margin:0;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.download-sec img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;aspect-ratio:16/10}
+.download-btn{display:inline-block;background:var(--flame);color:#fff;font-weight:800;border-radius:14px;padding:14px 30px;margin-top:12px}
+@media(max-width:860px){.download-sec .wrap{grid-template-columns:1fr}}
+@media(max-width:860px){.offline-grid{grid-template-columns:1fr}.offline-img{min-height:300px}.offline-sec{padding:56px 0}}
+</style>
+</head>
+<body>
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a href="#top" class="logo"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>ویس‌نویس</a>
+      <nav><a href="#offline">بدون اینترنت</a><a href="#speed-12x">سرعت ۱۲ برابری</a><a href="#interactive-test">تست تعاملی</a><a href="#pricing">تعرفه‌ها</a></nav>
+      <div class="acts">
+        <div id="guest-actions" class="acts">
+          <button id="btn-open-login" type="button" class="hide-m">ورود</button>
+          <button id="btn-open-register" type="button" class="btn b-night b-sm">تست رایگان ۱ ساعته</button>
+        </div>
+        <div id="user-actions" class="hidden">
+          <button id="btn-open-dashboard" type="button"><span id="nav-user-avatar">ک</span><span id="nav-user-name">کاربر</span></button>
+        </div>
+        <button id="btn-mobile-menu" type="button" aria-label="منو" aria-expanded="false">≡</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden">
+      <a href="#offline">بدون اینترنت</a><a href="#speed-12x">سرعت ۱۲ برابری</a><a href="#interactive-test">تست تعاملی</a><a href="#pricing">تعرفه‌ها</a>
+      <button id="btn-mobile-login" type="button">ورود به حساب</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1><span>حرف بزنید،</span><span>متن تحویل بگیرید</span></h1>
+    <p>ویس‌نویس هر فایل صوتی یا ویدیویی را، بدون محدودیت زمانی و بدون آپلود طولانی، با سرعتی ۱۲ برابر زمان پخش به متن دقیق و ویراسته‌ی فارسی تبدیل می‌کند.</p>
+    <div class="cta">
+      <button id="btn-hero-register" type="button" class="btn b-flame">دریافت ۱ ساعت تست رایگان</button>
+      <a href="#interactive-test" class="btn b-ghost">مشاهده تست تعاملی</a>
+    </div>
+    <div class="gift">بدون ثبت‌نام و بدون کد: ۶۰ دقیقه تست رایگان داخل اپ</div>
+  </div>
+  <div class="machine" aria-hidden="true">
+    <canvas id="hero-wave"></canvas>
+    <div class="words" id="hero-words"></div>
+    <div class="head">۱۲×</div>
+  </div>
+  <div class="facts">
+    <span><b>۱۲ برابر</b>سریع‌تر از زمان پخش</span>
+    <span><b>نامحدود</b>بدون سقف زمان و آپلود</span>
+    <span><b>۲۰+</b>فرمت صوت و ویدیو</span>
+  </div>
+</section>
+
+<div class="tape"><div class="track" id="format-marquee-track"></div></div>
+
+<section id="speed-12x" class="speed">
+  <div class="wrap split">
+    <div>
+      <h2>یک ساعت صوت،<br>فقط ۵ دقیقه</h2>
+      <p class="lead">هنوز به ۵ دقیقه‌ی اول فایل گوش می‌دهید که ویس‌نویس کل آن را با علائم نگارشی و برچسب زمانی تحویل داده است.</p>
+      <label class="pick" for="speed-slider"><span>طول فایل شما</span><span id="speed-input-label"></span></label>
+      <input id="speed-slider" type="range" min="15" max="180" step="15" value="60">
+      <div class="lane"><div class="pick"><span>ویس‌نویس (۱۲×)</span><span id="time-visnevis"></span></div><div class="rail"><i id="race-bar-visnevis"></i></div></div>
+      <div class="lane"><div class="pick"><span>فقط یک بار گوش‌دادن (۱×)</span><span id="time-playback"></span></div><div class="rail"><i id="race-bar-playback"></i></div></div>
+      <div class="lane"><div class="pick"><span>تایپ دستی با توقف‌های مکرر</span><span id="time-manual"></span></div><div class="rail"><i id="race-bar-manual"></i></div></div>
+      <div class="saved"><span id="time-saved"></span><button id="btn-run-race" type="button" class="btn b-saffron b-sm">اجرای مسابقه سرعت</button></div>
+    </div>
+    <div class="photo ribbon"><picture><source type="image/webp" srcset="/static/img/speed-wave-to-pages-480.webp 480w, /static/img/speed-wave-to-pages-800.webp 800w, /static/img/speed-wave-to-pages-1200.webp 1200w" sizes="(max-width:860px) 90vw, 440px"><img src="/static/img/speed-wave-to-pages.jpg" alt="موج نورانی نارنجی صدا که روی دسته‌ای کاغذ نوشته‌شده فرود می‌آید؛ کنار طاق کاشی‌کاری آبی ایرانی" loading="lazy" style="object-position:center 30%"></picture></div>
+  </div>
+</section>
+
+<section id="interactive-test" class="demo">
+  <div class="wrap">
+    <div class="title">
+      <h2>خودتان تبدیلش را ببینید</h2>
+      <div class="chips">
+        <button type="button" data-scenario="meeting" class="scenario-btn" aria-pressed="true">جلسه کاری</button>
+        <button type="button" data-scenario="lecture" class="scenario-btn" aria-pressed="false">سخنرانی علمی</button>
+        <button type="button" data-scenario="video" class="scenario-btn" aria-pressed="false">ویدیوی MP4</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="deck">
+        <div class="shot"><picture><source type="image/webp" srcset="/static/img/demo-researcher-desk-480.webp 480w, /static/img/demo-researcher-desk-800.webp 800w, /static/img/demo-researcher-desk-1200.webp 1200w" sizes="(max-width:860px) 100vw, 640px"><img src="/static/img/demo-researcher-desk.jpg" alt="میز کار پژوهشگر با میکروفون و دستگاه ضبط صدا و دفتر یادداشت؛ موج صدا و متن روی صفحه دیده می‌شود" loading="lazy" style="object-position:center"></picture></div>
+        <div class="row"><strong id="deck-status">آماده پخش تست</strong><span id="demo-clock" dir="ltr">00:00</span></div>
+        <canvas id="vu-canvas"></canvas>
+        <div class="prog"><div id="demo-bar"></div></div>
+        <div class="row">
+          <button id="btn-demo-play" type="button" class="btn b-flame full"><span id="play-label">اجرای تست تبدیل متن</span></button>
+          <button id="btn-demo-reset" type="button">از اول</button>
+        </div>
+        <label class="check"><input id="toggle-polish" type="checkbox" checked>اعمال خودکار نیم‌فاصله و نشانه‌گذاری فارسی</label>
+      </div>
+      <div class="sheet">
+        <div class="row sheet-head">
+          <div><strong>متن پیاده‌سازی‌شده</strong> <small id="word-count">۰ کلمه</small> <small id="scenario-format-badge" dir="ltr"></small></div>
+          <div class="tools"><button id="btn-copy" type="button">کپی</button><button id="btn-txt" type="button">TXT</button><button id="btn-srt" type="button">SRT</button></div>
+        </div>
+        <div id="transcript-sheet"></div>
+        <div id="demo-done-strip" class="hidden"><span>تست کامل شد. حالا روی فایل‌های خودتان امتحان کنید.</span><button id="btn-demo-signup" type="button" class="btn b-night b-sm">فعال‌سازی تست ۱ ساعته</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="offline" class="offline-sec">
+  <div class="wrap">
+    <span class="offline-kicker">بدون اینترنت، روی گوشی خودتان</span>
+    <h2>فایل از دستگاه‌تان <em>بیرون نمی‌رود</em></h2>
+    <p class="offline-lead">ویس‌نویس یک نرم‌افزار است، نه یک سایت آپلود. یک بار دانلود و فعالش می‌کنید؛
+    بعد از آن، هر فایل صوتی یا ویدیویی را همان‌جا روی گوشی خودتان و بدون اینترنت به متن تبدیل می‌کنید.
+    جلسه، مصاحبه و درس شما به هیچ سروری فرستاده نمی‌شود.</p>
+    <div class="offline-grid">
+      <div>
+        <div class="offline-cards">
+          <div class="offline-card"><b>حریم خصوصی واقعی</b>فایل حساس آپلود نمی‌شود؛ چون اصلاً جایی برای آپلود وجود ندارد. متن هم روی گوشی خودتان می‌ماند.</div>
+          <div class="offline-card"><b>سفر، قطعی، اینترنت ضعیف</b>هواپیما، روستا، جاده یا وسط قطعی اینترنت؛ تبدیل ادامه دارد، چون به شبکه وابسته نیست.</div>
+          <div class="offline-card"><b>بدون هزینه اینترنت</b>برای هر فایل، حجم و پول اینترنت مصرف نمی‌کنید و منتظر آپلود فایل سنگین نمی‌مانید.</div>
+        </div>
+        <div class="offline-scenes">
+          <span>جلسه محرمانه کاری</span><span>مصاحبه پژوهشی</span><span>درس و سخنرانی</span>
+          <span>سفر و پرواز</span><span>روستا و اینترنت ضعیف</span>
+        </div>
+        <div class="platforms">
+          <span class="platform-badge">نسخه اندروید آماده است</span>
+          <form class="waitlist" id="waitlist-form">
+            <span>نسخه ویندوز به‌زودی می‌آید؛ خبرتان کنیم؟</span>
+            <input id="waitlist-contact" placeholder="شماره موبایل یا ایمیل" autocomplete="off">
+            <button type="submit">خبرم کن</button>
+            <span id="waitlist-msg" role="status"></span>
+          </form>
+        </div>
+      </div>
+      <figure class="offline-img">
+        <picture>
+          <source type="image/webp" srcset="/static/img/offline-cabin-phone-480.webp 480w, /static/img/offline-cabin-phone-800.webp 800w, /static/img/offline-cabin-phone-1200.webp 1200w" sizes="(max-width:860px) 100vw, 520px">
+          <img src="/static/img/offline-cabin-phone.jpg" alt="گوشی روی میز چوبی کلبه کوهستانی با هاله محافظ دور آن؛ روی صفحه‌اش موج صدا و متن دیده می‌شود و بیرون پنجره کوه برفی است" loading="lazy">
+        </picture>
+        <figcaption>اینترنت نیست؛ ویس‌نویس روی گوشی دارد تبدیل می‌کند.</figcaption>
+      </figure>
+    </div>
+    <div class="offline-faq">
+      <details><summary>واقعاً بدون اینترنت کار می‌کند؟</summary>
+        بله. دانلود نرم‌افزار و فعال‌سازی اولیه اینترنت می‌خواهد؛ بعد از آن تبدیل فایل‌ها کاملاً آفلاین و روی گوشی خودتان انجام می‌شود.</details>
+      <details><summary>فایلم جایی آپلود می‌شود؟</summary>
+        نه. در ویس‌نویس آپلودی وجود ندارد؛ فایل از گوشی شما بیرون نمی‌رود.</details>
+      <details><summary>سرعت تبدیل چقدر است؟</summary>
+        سرعت به قدرت گوشی شما بستگی دارد. روی گوشی‌های قوی‌تر، تبدیل چند برابر سریع‌تر از زمان پخش فایل انجام می‌شود.</details>
+      <details><summary>نسخه ویندوز کی می‌آید؟</summary>
+        نسخه فعلی اندروید است و نسخه ویندوز در دست ساخت است؛ با ثبت شماره یا ایمیل در همین بخش، وقتی آماده شد خبرتان می‌کنیم.</details>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download-sec">
+  <div class="wrap">
+    <div>
+      <h2>نرم‌افزار اندروید ویس‌نویس</h2>
+      <p>دانلودش کنید و بدون ثبت‌نام و بدون کد، ۶۰ دقیقه داخل خود اپ تست کنید.
+      بعد از خرید، کد فعال‌سازی توسط پشتیبانی ارسال می‌شود و تبدیل کاملاً آفلاین ادامه دارد.
+      نسخه ویندوز به‌زودی می‌آید.</p>
+      <a class="download-btn" href="/api/download/android">دانلود نرم‌افزار اندروید</a>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="/static/img/app-phone-showcase-480.webp 480w, /static/img/app-phone-showcase-800.webp 800w, /static/img/app-phone-showcase-1200.webp 1200w" sizes="(max-width:860px) 100vw, 560px">
+        <img src="/static/img/app-phone-showcase.jpg" alt="گوشی شناور روی پس‌زمینه سرمه‌ای تیره؛ روی صفحه‌اش موج صدای نارنجی و خط‌های متن تبدیل‌شده دیده می‌شود" loading="lazy">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="title"><h2>پلن خودتان را انتخاب کنید</h2><p>تست رایگان یعنی: نرم‌افزار را دانلود کنید و بدون ثبت‌نام و بدون کد، ۶۰ دقیقه داخل خود اپ تست کنید. نرم‌افزار فعلی برای اندروید است و نسخه ویندوز به‌زودی می‌آید؛ تبدیل کاملاً آفلاین و روی گوشی خودتان انجام می‌شود.</p><button id="btn-free-trial" type="button" class="btn b-saffron" style="margin-top:14px">شروع تست ۱ ساعته</button></div>
+    <div class="plans">
+      <article class="plan"><h3>ماهیانه</h3><div class="price"><b>۲۹۰</b>هزار تومان</div><div class="note">پرداخت ماهیانه، لغو در هر زمان</div>
+        <ul><li>سرعت پردازش ۱۲ برابر زمان پخش</li><li>بدون محدودیت زمان و بدون نیاز به آپلود</li><li>پشتیبانی از تمام فرمت‌های صوت و ویدیو</li><li>خروجی کامل TXT و زیرنویس SRT</li></ul>
+        <button type="button" data-plan="ماهیانه ۲۹۰ هزار تومان" class="plan-btn btn b-ghost">انتخاب پلن ماهیانه</button></article>
+      <article class="plan hot"><span class="badge">محبوب‌ترین، ۴۸٪ صرفه‌جویی</span><h3>سالیانه</h3><div class="price"><b>۱ میلیون و ۷۸۰</b>هزار تومان</div><div class="note">۱۲ ماه دسترسی کامل</div>
+        <ul><li>تمام امکانات پلن ماهیانه به‌مدت یک سال</li><li>اولویت بالا در پردازش ویدیوهای طولانی</li><li>تفکیک گویندگان و برچسب زمانی دقیق</li><li>پشتیبانی اختصاصی و آرشیو امن</li></ul>
+        <button type="button" data-plan="سالیانه ۱ میلیون و ۷۸۰" class="plan-btn btn b-flame full">انتخاب پلن سالیانه</button></article>
+      <article class="plan"><h3>دائمی</h3><div class="price"><b>۲ میلیون و ۸۰۰</b>هزار تومان</div><div class="note">فقط یک‌بار پرداخت، بدون نیاز به تمدید</div>
+        <ul><li>دسترسی همیشگی و نامحدود به تمام قابلیت‌ها</li><li>دریافت رایگان تمام آپدیت‌های آینده</li><li>سرعت ۱۲× و تمام فرمت‌های صوت و ویدیو</li><li>پشتیبانی VIP و اولویت دائمی</li></ul>
+        <button type="button" data-plan="دائمی ۲ میلیون و ۸۰۰" class="plan-btn btn b-ghost">انتخاب پلن دائمی</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>ویس بعدی را تایپ نکنید</h2>
+  <button id="btn-closing" type="button" class="btn b-night">دریافت ۱ ساعت تست رایگان</button>
+</section>
+</main>
+
+<footer><div class="wrap"><span>ویس‌نویس، تبدیل صوت و ویدیو به متن</span><span><a href="#speed-12x">سرعت ۱۲×</a>　<a href="#interactive-test">تست تعاملی</a>　<a href="#pricing">تعرفه‌ها</a></span></div><div class="wrap" style="padding-top:10px"><span><a href="/about">درباره ما</a> <a href="/contact">تماس با ما</a> <a href="/terms">قوانین</a> <a href="/privacy">حریم خصوصی</a> <a href="/refund">بازگشت وجه</a></span></div><div class="creator-box" style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);text-align:center;line-height:2">
+<p style="margin:0">سازنده و توسعه‌دهنده: <strong>حسین عباس‌زاده</strong></p>
+<p style="margin:0">پشتیبانی: <a href="mailto:hosiinabaszadeh84@gmail.com" dir="ltr">hosiinabaszadeh84@gmail.com</a></p>
+</div></footer>
+
+<div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title"><div class="box">
+<button id="btn-close-auth" type="button" class="close" aria-label="بستن">×</button>
+<h3 id="auth-modal-title">ثبت‌نام و دریافت تست رایگان</h3><small>فعال‌سازی فوری، بدون نیاز به کارت بانکی</small>
+<div class="tabs chips" style="justify-content:flex-start"><button id="tab-register" type="button" aria-pressed="true">ثبت‌نام</button><button id="tab-login" type="button" aria-pressed="false">ورود</button></div>
+<form id="register-form">
+<div class="field"><label for="reg-name">نام و نام خانوادگی</label><input id="reg-name" required placeholder="مثلاً: حسین رضایی"></div>
+<div class="field"><label for="reg-contact">شماره موبایل یا ایمیل</label><input id="reg-contact" required dir="ltr" placeholder="0912... / name@example.com"></div>
+<div class="field"><label for="reg-password">رمز عبور</label><input id="reg-password" type="password" required minlength="6" dir="ltr" placeholder="حداقل ۶ کاراکتر"></div>
+<div class="field"><label for="reg-plan">پلن انتخابی</label><select id="reg-plan"><option value="تست رایگان یک ساعته">تست رایگان یک ساعته</option><option value="ماهیانه ۲۹۰ هزار تومان">ماهیانه ۲۹۰ هزار تومان</option><option value="سالیانه ۱ میلیون و ۷۸۰">سالیانه ۱ میلیون و ۷۸۰ هزار تومان</option><option value="دائمی ۲ میلیون و ۸۰۰">دائمی ۲ میلیون و ۸۰۰ هزار تومان</option></select></div>
+<div id="reg-error" class="err hidden"></div><button type="submit" class="btn b-flame full">تکمیل ثبت‌نام</button></form>
+<form id="login-form" class="hidden">
+<div class="field"><label for="login-contact">شماره موبایل یا ایمیل</label><input id="login-contact" required dir="ltr"></div>
+<div class="field"><label for="login-password">رمز عبور</label><input id="login-password" type="password" required dir="ltr"></div>
+<div id="login-error" class="err hidden"></div><button type="submit" class="btn b-night full">ورود به حساب</button></form>
+</div></div>
+<div id="dashboard-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dash-name"><div class="box">
+<button id="btn-close-dashboard" type="button" class="close" aria-label="بستن">×</button>
+<div class="row" style="justify-content:flex-start"><div id="dash-avatar" style="width:48px;height:48px">ک</div><div><h3 id="dash-name">خوش آمدید</h3><small id="dash-contact"></small></div></div>
+<div style="margin:22px 0;background:var(--paper);border-radius:18px;padding:16px 20px"><div>پلن انتخابی: <strong id="dash-plan"></strong></div><div>اعتبار فعال: <strong id="dash-credit"></strong></div></div>
+<div class="row"><button id="btn-logout" type="button" class="err" style="margin:0">خروج از حساب</button><button id="btn-dash-close-go" type="button" class="btn b-night b-sm">بازگشت به صفحه</button></div>
+</div></div>
+<script>
+    (function () {
+      'use strict';
+
+      const FORMATS = [
+        'MP3', 'WAV', 'M4A', 'OGG', 'OPUS', 'FLAC', 'AAC', 'AMR',
+        'MP4', 'MKV', 'MOV', 'AVI', 'WEBM', 'FLV', '3GP', 'WMV'
+      ];
+
+      const USE_CASES = [
+        {
+          id: 'meetings',
+          label: 'جلسات و مدیران',
+          title: 'صورت‌جلسه کامل، قبل از آنکه جلسه از یاد برود',
+          desc: 'کل گفتگوی یک جلسه یک‌ساعته تیمی را در تنها ۵ دقیقه به متن دقیق تبدیل کنید؛ تفکیک گویندگان و برچسب زمانی کمک می‌کند تصمیم‌ها و وظایف هر نفر فوراً مشخص شود.',
+          input: 'ضبط جلسه یا ویدیوی آنلاین',
+          output: 'صورت‌جلسه تمیز + تفکیک گویندگان',
+          gain: 'حذف کامل دوباره‌شنیدن جلسات'
+        },
+        {
+          id: 'research',
+          label: 'پژوهشگران و اساتید',
+          title: 'پیاده‌سازی درس‌گفتارها و مصاحبه‌های علمی در چند دقیقه',
+          desc: 'برای کلاس‌های دانشگاهی، مباحث تخصصی و مصاحبه‌های پژوهشی، ویس‌نویس با سرعت ۱۲ برابر پخش و دقت بالا در اصطلاحات فارسی و عربی، ساعت‌ها تایپ طاقت‌فرسا را حذف می‌کند.',
+          input: 'فایل صوتی سخنرانی یا درس (MP3 / M4A)',
+          output: 'متن پاراگراف‌بندی‌شده با زمان دقیق',
+          gain: 'استناد سریع و دقیق به اصل عبارت'
+        },
+        {
+          id: 'creators',
+          label: 'تولیدکنندگان محتوا',
+          title: 'از یک ویدیو یا پادکست، هم مقاله بگیرید هم زیرنویس SRT',
+          desc: 'فایل ویدیویی MP4، MKV یا پادکست خود را مستقیم تحویل دهید تا با سرعت ۱۲ برابر پخش، هم فایل زیرنویس زمان‌بندی‌شده استاندارد و هم متن آماده مقاله و کپشن بگیرید.',
+          input: 'ویدیوی یوتیوب، ریلز یا پادکست',
+          output: 'فایل زیرنویس SRT + متن آماده انتشار',
+          gain: 'تولید چندبرابر محتوا در زمان کمتر'
+        },
+        {
+          id: 'writers',
+          label: 'نویسندگان و ایده‌پردازان',
+          title: 'با سرعت صحبت‌کردن بنویسید، نه سرعت کیبورد',
+          desc: 'ایده‌های کتاب، مقاله یا گزارش را به‌صورت ویس ضبط کنید و در چند ثانیه پیش‌نویس تمیز با نیم‌فاصله و نشانه‌گذاری دقیق تحویل بگیرید.',
+          input: 'یادداشت صوتی یا ویس پیام‌رسان',
+          output: 'پیش‌نویس ویراسته‌شده آماده چاپ',
+          gain: 'نگارش بسیار سریع‌تر و روان'
+        }
+      ];
+
+      const SCENARIOS = {
+        meeting: {
+          badge: 'LIVE STREAM',
+          lines: [
+            { time: '00:02', raw: 'سلام به همه بچه ها امروز قراره روی زمان بندی انتشار ویس نویس نهایی تصمیم بگیریم', polished: 'سلام به همه دوستان؛ امروز قرار است درباره زمان‌بندی انتشار نسخه جدید ویس‌نویس تصمیم‌گیری کنیم.' },
+            { time: '00:09', raw: 'سرعت پردازش به دوازده برابر پخش رسیده یعنی یک ساعت صوت توی پنج دقیقه آماده میشه', polished: 'سرعت پردازش به ۱۲ برابر زمان پخش رسیده است؛ یعنی یک ساعت صوت تنها در ۵ دقیقه آماده می‌شود.' },
+            { time: '00:16', raw: 'از همین هفته همه کاربرای جدید یک ساعت تست رایگان کامل دارن', polished: 'از همین هفته تمامی کاربران جدید یک ساعت تست رایگان کامل در اختیار خواهند داشت.' }
+          ]
+        },
+        lecture: {
+          badge: 'AUDIO • M4A',
+          lines: [
+            { time: '00:03', raw: 'در این جلسه به اهمیت ثبت دقیق نکات علمی و استناد به متن اصلی می پردازیم', polished: 'در این جلسه به اهمیت ثبت دقیق نکات علمی و استناد به متن اصلی می‌پردازیم.' },
+            { time: '00:10', raw: 'وقتی فایل سخنرانی با سرعت دوازده برابر و برچسب زمانی پیاده سازی بشه مرور مباحث خیلی سریع میشه', polished: 'هنگامی که فایل سخنرانی با سرعت ۱۲ برابر و برچسب زمانی دقیق پیاده‌سازی شود، مرور مباحث فوق‌العاده سریع می‌شود.' },
+            { time: '00:18', raw: 'در نهایت میتونید خروجی تمیز و آماده رو مستقیم توی سند پژوهشی خودتون کپی کنید', polished: 'در نهایت می‌توانید خروجی تمیز و ویراسته‌شده را مستقیماً در سند پژوهشی خود کپی کنید.' }
+          ]
+        },
+        video: {
+          badge: 'VIDEO • MP4',
+          lines: [
+            { time: '00:02', raw: 'سلام به همراهان عزیز توی این ویدیو میخوایم روش ساخت زیرنویس خودکار رو ببینیم', polished: 'سلام به همراهان عزیز؛ در این ویدیو می‌خواهیم روش ساخت زیرنویس خودکار را ببینیم.' },
+            { time: '00:09', raw: 'فقط کافیه فایل ویدیویی رو با هر پسوندی مثل ام پی فور یا ام کی وی بدید به ویس نویس', polished: 'کافی است فایل ویدیویی خود را با هر پسوندی مانند MP4 یا MKV در اختیار ویس‌نویس قرار دهید.' },
+            { time: '00:17', raw: 'توی چند ثانیه هم متن کامل مقاله و هم فایل زیرنویس زمان بندی شده آماده دانلوده', polished: 'در چند ثانیه هم متن کامل مقاله و هم فایل زیرنویس زمان‌بندی‌شده (SRT) آماده دانلود است.' }
+          ]
+        }
+      };
+
+      const state = {
+        scenario: 'meeting',
+        isPlaying: false,
+        polish: true,
+        elapsedSec: 0,
+        lineIdx: 0,
+        wordIdx: 0,
+        committed: [],
+        interim: '',
+        activeUseCase: 'meetings',
+        user: null
+      };
+
+      let wordTimer = null;
+      let secTimer = null;
+      let vuRaf = null;
+      let vuPhase = 0;
+
+      function toFa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+      function fmtClock(sec) {
+        return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toast-container');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto px-4 py-3 rounded-full bg-ink text-paper text-xs sm:text-sm font-bold shadow-lg transition-all';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+      }
+
+      function saveUser() { try { localStorage.setItem('visnevis_user_v5', JSON.stringify(state.user)); } catch (_) {} }
+      function loadUser() { try { const r = localStorage.getItem('visnevis_user_v5'); if (r) state.user = JSON.parse(r); } catch (_) {} }
+
+      // ---------- Kinetic Marquee ----------
+      function renderMarquee() {
+        const track = document.getElementById('format-marquee-track');
+        if (!track) return;
+        const items = [...FORMATS, ...FORMATS];
+        track.innerHTML = items.map((ext, i) => `<button type="button" data-fmt="${ext}" class="marquee-pill"${i >= FORMATS.length ? ' tabindex="-1" aria-hidden="true"' : ''}>${ext}</button>`).join('');
+        track.querySelectorAll('.marquee-pill').forEach(btn => {
+          btn.addEventListener('click', () => showToast(`پسوند .${btn.dataset.fmt} به‌صورت کامل و مستقیم پشتیبانی می‌شود.`));
+        });
+      }
+
+      // ---------- 12× Speed Calculator & Race ----------
+      function updateSpeedCalc(mins) {
+        const visMins = Math.max(1, Math.round(mins / 12));
+        const manualMins = mins * 4;
+        const savedMins = manualMins - visMins;
+
+        document.getElementById('speed-input-label').textContent = toFa(mins) + ' دقیقه';
+        document.getElementById('time-visnevis').textContent = 'فقط ' + toFa(visMins) + ' دقیقه';
+        document.getElementById('time-playback').textContent = toFa(mins) + ' دقیقه';
+        document.getElementById('time-manual').textContent = 'حدود ' + toFa(manualMins) + ' دقیقه';
+        document.getElementById('time-saved').textContent = toFa(savedMins) + ' دقیقه صرفه‌جویی در همین یک فایل';
+      }
+
+      let raceRaf = null;
+      function setRace(t) {
+        // t: share of the playback duration elapsed; each lane fills at its real relative speed
+        const w = x => Math.min(100, x * 100) + '%';
+        document.getElementById('race-bar-visnevis').style.width = w(t * 12);
+        document.getElementById('race-bar-playback').style.width = w(t);
+        document.getElementById('race-bar-manual').style.width = w(t / 4);
+      }
+      function runSpeedRace() {
+        cancelAnimationFrame(raceRaf);
+        const t0 = performance.now();
+        const step = now => {
+          const p = Math.min(1, (now - t0) / 4800);
+          setRace(p / 4);
+          if (p < 1) raceRaf = requestAnimationFrame(step);
+          else showToast('وقتی ویس‌نویس تمام کرد، پخش فایل هنوز در ابتدای راه بود.');
+        };
+        raceRaf = requestAnimationFrame(step);
+      }
+
+      // ---------- Use Cases (Borderless Editorial) ----------
+      function renderUseCases() {
+        const tabs = document.getElementById('usecase-tabs');
+        const stage = document.getElementById('usecase-stage');
+        if (!tabs || !stage) return;
+
+        tabs.innerHTML = USE_CASES.map(u => `<button type="button" data-uc="${u.id}" class="uc-tab" aria-pressed="${u.id === state.activeUseCase}">${u.label}</button>`).join('');
+        const cur = USE_CASES.find(u => u.id === state.activeUseCase) || USE_CASES[0];
+        stage.innerHTML = `<div><h3>${cur.title}</h3><p>${cur.desc}</p></div>
+          <ul class="flow"><li><small>ورودی شما</small>${cur.input}</li><li><small>خروجی ویس‌نویس</small>${cur.output}</li><li><small>نتیجه</small>${cur.gain}</li></ul>`;
+
+        tabs.querySelectorAll('.uc-tab').forEach(btn => {
+          btn.addEventListener('click', () => { state.activeUseCase = btn.dataset.uc; renderUseCases(); });
+        });
+      }
+
+      // ---------- VU Canvas ----------
+      const canvas = document.getElementById('vu-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawVU() {
+        if (!canvas || !ctx) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const bars = Math.max(24, Math.floor(w / 9));
+        const bw = Math.max(3, (w / bars) * 0.5);
+        const gap = w / bars;
+        vuPhase += state.isPlaying ? 0.15 : 0.025;
+
+        for (let i = 0; i < bars; i++) {
+          const wave = Math.abs(Math.sin(vuPhase + i * 0.35) * Math.cos(vuPhase * 1.2 - i * 0.22));
+          const amp = state.isPlaying ? (0.14 + wave * 0.78) : (0.07 + wave * 0.12);
+          const bh = Math.max(5, amp * (h * 0.85));
+          const x = i * gap + (gap - bw) / 2;
+          const y = (h - bh) / 2;
+
+          ctx.fillStyle = state.isPlaying && amp > 0.6 ? '#FF6A2B' : (state.isPlaying ? '#3EE8C5' : 'rgba(255,255,255,.28)');
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, 3);
+          else ctx.rect(x, y, bw, bh);
+          ctx.fill();
+        }
+        vuRaf = requestAnimationFrame(drawVU);
+      }
+
+      // ---------- Interactive Simulator ----------
+      function renderTranscript() {
+        const sheet = document.getElementById('transcript-sheet');
+        const wc = document.getElementById('word-count');
+        if (!sheet) return;
+
+        if (state.committed.length === 0 && !state.interim) {
+          sheet.innerHTML = `<p class="empty">برای مشاهده نحوه پیاده‌سازی و ویرایش هوشمند فارسی، دکمه «اجرای تست تبدیل متن» را بزنید.</p>`;
+          if (wc) wc.textContent = '۰ کلمه';
+          return;
+        }
+
+        let count = 0;
+        let html = state.committed.map(item => {
+          const text = state.polish ? item.polished : item.raw;
+          count += text.trim().split(/\s+/).filter(Boolean).length;
+          return `<div class="line"><time>${item.time}</time><p>${text}</p></div>`;
+        }).join('');
+
+        if (state.interim) {
+          count += state.interim.trim().split(/\s+/).filter(Boolean).length;
+          const curLine = SCENARIOS[state.scenario].lines[state.lineIdx];
+          html += `<div class="line"><time>${curLine ? curLine.time : fmtClock(state.elapsedSec)}</time><p>${state.interim}<span class="caret"></span></p></div>`;
+        }
+
+        sheet.innerHTML = html;
+        if (wc) wc.textContent = toFa(count) + ' کلمه';
+        sheet.scrollTop = sheet.scrollHeight;
+      }
+
+      function setDeckUI(playing, done = false) {
+        document.getElementById('deck-status').textContent = playing ? 'در حال تبدیل صوت به متن...' : (done ? 'تبدیل تکمیل شد' : 'آماده پخش تست');
+        document.getElementById('play-label').textContent = playing ? 'توقف موقت' : (done ? 'پخش مجدد تست' : 'اجرای تست تبدیل متن');
+      }
+
+      function stopTimers() {
+        if (wordTimer) { clearInterval(wordTimer); wordTimer = null; }
+        if (secTimer) { clearInterval(secTimer); secTimer = null; }
+      }
+
+      function resetDemo() {
+        stopTimers();
+        state.isPlaying = false;
+        state.elapsedSec = 0;
+        state.lineIdx = 0;
+        state.wordIdx = 0;
+        state.committed = [];
+        state.interim = '';
+        document.getElementById('demo-clock').textContent = '00:00';
+        document.getElementById('demo-bar').style.width = '0%';
+        document.getElementById('demo-done-strip').classList.add('hidden');
+        document.getElementById('scenario-format-badge').textContent = SCENARIOS[state.scenario].badge;
+        setDeckUI(false, false);
+        renderTranscript();
+      }
+
+      function startDemo() {
+        const lines = SCENARIOS[state.scenario].lines;
+        if (state.lineIdx >= lines.length) resetDemo();
+        state.isPlaying = true;
+        setDeckUI(true, false);
+
+        const totalWords = lines.reduce((acc, l) => acc + (state.polish ? l.polished : l.raw).split(' ').length, 0);
+        secTimer = setInterval(() => {
+          state.elapsedSec += 1;
+          document.getElementById('demo-clock').textContent = fmtClock(state.elapsedSec);
+        }, 1000);
+
+        wordTimer = setInterval(() => {
+          const line = lines[state.lineIdx];
+          if (!line) {
+            stopTimers();
+            state.isPlaying = false;
+            setDeckUI(false, true);
+            document.getElementById('demo-bar').style.width = '100%';
+            document.getElementById('demo-done-strip').classList.remove('hidden');
+            return;
+          }
+          const words = (state.polish ? line.polished : line.raw).split(' ');
+          if (state.wordIdx < words.length) {
+            state.interim = words.slice(0, state.wordIdx + 1).join(' ');
+            state.wordIdx += 1;
+            const doneWords = state.committed.reduce((a, c) => a + (state.polish ? c.polished : c.raw).split(' ').length, 0) + state.wordIdx;
+            document.getElementById('demo-bar').style.width = Math.min(100, Math.round((doneWords / totalWords) * 100)) + '%';
+            renderTranscript();
+          } else {
+            state.committed.push(line);
+            state.interim = '';
+            state.lineIdx += 1;
+            state.wordIdx = 0;
+            renderTranscript();
+          }
+        }, 155);
+      }
+
+      // ---------- Auth & Dashboard ----------
+      function updateAuthUI() {
+        const g = document.getElementById('guest-actions');
+        const u = document.getElementById('user-actions');
+        if (state.user) {
+          g.classList.add('hidden');
+          u.classList.remove('hidden');
+          document.getElementById('nav-user-name').textContent = state.user.name;
+          document.getElementById('nav-user-avatar').textContent = state.user.name.trim().charAt(0) || 'ک';
+        } else {
+          g.classList.remove('hidden');
+          u.classList.add('hidden');
+        }
+      }
+
+      function switchAuthTab(tab) {
+        const rt = document.getElementById('tab-register');
+        const lt = document.getElementById('tab-login');
+        const rf = document.getElementById('register-form');
+        const lf = document.getElementById('login-form');
+        const title = document.getElementById('auth-modal-title');
+        const reg = tab === 'register';
+        rt.setAttribute('aria-pressed', reg); lt.setAttribute('aria-pressed', !reg);
+        rf.classList.toggle('hidden', !reg); lf.classList.toggle('hidden', reg);
+        title.textContent = reg ? 'ثبت‌نام و دریافت تست رایگان' : 'ورود به حساب ویس‌نویس';
+      }
+
+      function openAuth(tab = 'register', plan = null) {
+        document.getElementById('auth-modal').classList.remove('hidden');
+        switchAuthTab(tab);
+        if (plan) document.getElementById('reg-plan').value = plan;
+      }
+
+      function openDashboard() {
+        if (!state.user) return openAuth('login');
+        document.getElementById('dash-avatar').textContent = state.user.name.trim().charAt(0) || 'ک';
+        document.getElementById('dash-name').textContent = state.user.name;
+        document.getElementById('dash-contact').textContent = state.user.contact;
+        document.getElementById('dash-plan').textContent = state.user.plan;
+        document.getElementById('dash-credit').textContent =
+          state.user.plan.includes('رایگان') ? '۶۰ دقیقه رایگان' : 'تبدیل نامحدود با سرعت ۱۲×';
+        document.getElementById('dashboard-modal').classList.remove('hidden');
+      }
+
+      function bindEvents() {
+        const mm = document.getElementById('mobile-menu');
+        const mb = document.getElementById('btn-mobile-menu');
+        const menu = open => { mm.classList.toggle('hidden', !open); mb.setAttribute('aria-expanded', open); };
+        mb.addEventListener('click', () => menu(mm.classList.contains('hidden')));
+        mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+        document.getElementById('btn-mobile-login').addEventListener('click', () => { menu(false); openAuth('login'); });
+        document.getElementById('btn-closing').addEventListener('click', () => openAuth('register', 'تست رایگان یک ساعته'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); } });
+
+        document.getElementById('btn-open-login').addEventListener('click', () => openAuth('login'));
+        document.getElementById('btn-open-register').addEventListener('click', () => openAuth('register', 'تست رایگان یک ساعته'));
+        document.getElementById('btn-hero-register').addEventListener('click', () => openAuth('register', 'تست رایگان یک ساعته'));
+        document.getElementById('btn-free-trial').addEventListener('click', () => openAuth('register', 'تست رایگان یک ساعته'));
+        document.getElementById('btn-demo-signup').addEventListener('click', () => openAuth('register', 'تست رایگان یک ساعته'));
+        document.querySelectorAll('.plan-btn').forEach(b => b.addEventListener('click', () => openAuth('register', b.dataset.plan)));
+
+        document.getElementById('btn-close-auth').addEventListener('click', () => document.getElementById('auth-modal').classList.add('hidden'));
+        document.getElementById('auth-modal').addEventListener('click', e => { if (e.target.id === 'auth-modal') e.target.classList.add('hidden'); });
+        document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
+        document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
+
+        document.getElementById('register-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('reg-name').value.trim();
+          const contact = document.getElementById('reg-contact').value.trim();
+          const pwd = document.getElementById('reg-password').value;
+          const plan = document.getElementById('reg-plan').value;
+          const err = document.getElementById('reg-error');
+          if (name.length < 2 || contact.length < 5 || pwd.length < 6) {
+            err.textContent = 'لطفاً نام معتبر، موبایل یا ایمیل و رمز عبور حداقل ۶ کاراکتری وارد کنید.';
+            err.classList.remove('hidden'); return;
+          }
+          err.classList.add('hidden');
+          state.user = { name, contact, plan };
+          saveUser(); updateAuthUI();
+          document.getElementById('auth-modal').classList.add('hidden');
+          showToast(`خوش آمدید ${name}! حساب شما با موفقیت فعال شد.`);
+          openDashboard();
+        });
+
+        document.getElementById('login-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const contact = document.getElementById('login-contact').value.trim();
+          const pwd = document.getElementById('login-password').value;
+          const err = document.getElementById('login-error');
+          if (contact.length < 5 || pwd.length < 4) {
+            err.textContent = 'اطلاعات ورود را به‌درستی وارد کنید.';
+            err.classList.remove('hidden'); return;
+          }
+          err.classList.add('hidden');
+          state.user = { name: contact.includes('@') ? contact.split('@')[0] : 'کاربر ویس‌نویس', contact, plan: 'تست رایگان یک ساعته' };
+          saveUser(); updateAuthUI();
+          document.getElementById('auth-modal').classList.add('hidden');
+          showToast('ورود با موفقیت انجام شد.');
+          openDashboard();
+        });
+
+        document.getElementById('btn-open-dashboard').addEventListener('click', openDashboard);
+        document.getElementById('btn-close-dashboard').addEventListener('click', () => document.getElementById('dashboard-modal').classList.add('hidden'));
+        document.getElementById('btn-dash-close-go').addEventListener('click', () => document.getElementById('dashboard-modal').classList.add('hidden'));
+        document.getElementById('dashboard-modal').addEventListener('click', e => { if (e.target.id === 'dashboard-modal') e.target.classList.add('hidden'); });
+        document.getElementById('btn-logout').addEventListener('click', () => {
+          state.user = null; saveUser(); updateAuthUI();
+          document.getElementById('dashboard-modal').classList.add('hidden');
+          showToast('از حساب خارج شدید.');
+        });
+
+        // 12x Speed events
+        document.getElementById('speed-slider').addEventListener('input', e => updateSpeedCalc(Number(e.target.value)));
+        document.getElementById('btn-run-race').addEventListener('click', runSpeedRace);
+
+        // Demo events
+        document.querySelectorAll('.scenario-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.scenario = btn.dataset.scenario;
+            document.querySelectorAll('.scenario-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.scenario === state.scenario));
+            resetDemo();
+          });
+        });
+
+        document.getElementById('btn-demo-play').addEventListener('click', () => {
+          if (state.isPlaying) { stopTimers(); state.isPlaying = false; setDeckUI(false, false); }
+          else startDemo();
+        });
+        document.getElementById('btn-demo-reset').addEventListener('click', resetDemo);
+        document.getElementById('toggle-polish').addEventListener('change', e => { state.polish = e.target.checked; renderTranscript(); });
+
+        function plainText() {
+          const arr = state.committed.map(c => `[${c.time}] ${state.polish ? c.polished : c.raw}`);
+          if (state.interim) arr.push(state.interim);
+          return arr.join('\n');
+        }
+        document.getElementById('btn-copy').addEventListener('click', () => {
+          const t = plainText(); if (!t) return showToast('ابتدا تست را اجرا کنید.');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(() => showToast('متن در کلیپ‌بورد کپی شد.')).catch(() => fallbackCopy(t));
+          } else fallbackCopy(t);
+        });
+        function fallbackCopy(t) {
+          const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('متن کپی شد.'); } catch (_) {} ta.remove();
+        }
+        function dl(name, content) {
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const u = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+        }
+        document.getElementById('btn-txt').addEventListener('click', () => {
+          const t = plainText(); if (!t) return showToast('ابتدا تست را اجرا کنید.');
+          dl('visnevis-sample.txt', t); showToast('فایل TXT دانلود شد.');
+        });
+        document.getElementById('btn-srt').addEventListener('click', () => {
+          if (!state.committed.length) return showToast('ابتدا تست را اجرا کنید.');
+          const srt = state.committed.map((c, i) => `${i + 1}\n00:${c.time},000 --> 00:${fmtClock((i + 1) * 8)},000\n${state.polish ? c.polished : c.raw}\n`).join('\n');
+          dl('visnevis-sample.srt', srt); showToast('فایل زیرنویس SRT دانلود شد.');
+        });
+
+        const fInput = document.getElementById('file-check-input');
+        document.getElementById('btn-file-check').addEventListener('click', () => fInput.click());
+        fInput.addEventListener('change', e => {
+          const file = e.target.files[0]; if (!file) return;
+          const ext = file.name.includes('.') ? '.' + file.name.split('.').pop().toUpperCase() : 'MEDIA';
+          document.getElementById('file-check-label').textContent = `فرمت ${ext} پشتیبانی می‌شود ✓`;
+          showToast(`فایل «${file.name}» سازگار و آماده تبدیل با سرعت ۱۲× است.`);
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+      }
+
+      // ---------- Hero: sound flows into the head, words come out ----------
+      function initHero() {
+        const c = document.getElementById('hero-wave'), x = c.getContext('2d');
+        const box = document.getElementById('hero-words');
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const words = 'سلام به همه دوستان؛ امروز قرار است درباره زمان‌بندی انتشار تصمیم بگیریم. سرعت پردازش به ۱۲ برابر زمان پخش رسیده است.'.split(' ');
+        let i = 0, t = 0;
+        const add = () => {
+          const s = document.createElement('span'); s.textContent = words[i++ % words.length];
+          box.appendChild(s);
+          if (box.children.length > 14) box.firstChild.remove();
+        };
+        for (let k = 0; k < (still ? 9 : 4); k++) add();
+        const draw = () => {
+          const w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+          if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+          x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+          for (let px = (t % 11) - 11; px < w; px += 11) {
+            const n = (px - t) * 0.021;
+            const a = Math.abs(Math.sin(n) * Math.sin(n * 0.37 + 1) + Math.sin(n * 2.3) * 0.35);
+            const bh = 6 + a * h * 0.55 * (0.25 + 0.75 * Math.max(0, px / w));
+            x.globalAlpha = Math.max(0.1, px / w);
+            x.fillStyle = px > w * 0.72 ? '#FFC43D' : '#3EE8C5';
+            x.fillRect(px, (h - bh) / 2, 5, bh);
+          }
+          t += 1.4;
+          if (!still) requestAnimationFrame(draw);
+        };
+        draw();
+        if (!still) setInterval(() => { if (!document.hidden) add(); }, 520);
+        addEventListener('resize', () => { if (still) draw(); });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadUser();
+        updateAuthUI();
+        renderMarquee();
+        updateSpeedCalc(60);
+        setRace(1 / 4);
+        renderUseCases();
+        resetDemo();
+        bindEvents();
+                resizeCanvas();
+        if (vuRaf) cancelAnimationFrame(vuRaf);
+        drawVU();
+        initHero();
+      });
+    })();
+  
+</script>
+
+<script>window.VISNEVIS_API_BASE=window.VISNEVIS_API_BASE||'';</script>
+<script>
+(function(){
+'use strict';
+var API_BASE=(window.VISNEVIS_API_BASE||'').replace(/\/$/,'');
+var H={'Content-Type':'application/json','X-Requested-With':'visnevis'};
+var planMap={'تست رایگان یک ساعته':'trial','ماهیانه ۲۹۰ هزار تومان':'monthly',
+ 'سالیانه ۱ میلیون و ۷۸۰':'yearly','دائمی ۲ میلیون و ۸۰۰':'lifetime'};
+function showErr(id,msg){var e=document.getElementById(id);if(e){e.textContent=msg;e.classList.remove('hidden');}}
+async function post(url,body){var r=await fetch(API_BASE+url,{method:'POST',headers:H,credentials:'include',body:JSON.stringify(body)});
+ var d={};try{d=await r.json()}catch(_){} return {ok:r.ok,d:d};}
+document.addEventListener('submit',async function(e){
+ if(e.target.id==='register-form'){
+  e.preventDefault();e.stopPropagation();
+  var plan=planMap[document.getElementById('reg-plan').value]||'trial';
+  var res=await post('/api/auth/register',{name:document.getElementById('reg-name').value,
+   contact:document.getElementById('reg-contact').value,password:document.getElementById('reg-password').value});
+  if(res.ok){location.href=API_BASE+(plan==='trial'?'/dashboard':'/dashboard?plan='+plan);}
+  else showErr('reg-error',res.d.error||'ثبت‌نام انجام نشد.');
+ }
+ if(e.target.id==='login-form'){
+  e.preventDefault();e.stopPropagation();
+  var res2=await post('/api/auth/login',{contact:document.getElementById('login-contact').value,
+   password:document.getElementById('login-password').value});
+  if(res2.ok)location.href=API_BASE+'/dashboard';
+  else showErr('login-error',res2.d.error||'ورود انجام نشد.');
+ }
+ if(e.target.id==='waitlist-form'){
+  e.preventDefault();
+  var res3=await post('/api/waitlist/windows',{contact:document.getElementById('waitlist-contact').value});
+  document.getElementById('waitlist-msg').textContent=res3.ok?'ثبت شد؛ خبرتان می‌کنیم.':(res3.d.error||'ثبت نشد.');
+ }
+},true);
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('#btn-open-dashboard')){e.preventDefault();e.stopPropagation();location.href=API_BASE+'/dashboard';}
+ if(e.target.closest&&e.target.closest('#btn-logout')){e.preventDefault();e.stopPropagation();
+  fetch(API_BASE+'/api/auth/logout',{method:'POST',headers:H,credentials:'include'}).then(function(){location.reload();});}
+},true);
+fetch(API_BASE+'/api/me',{credentials:'include'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d)return;
+ var g=document.getElementById('guest-actions'),u=document.getElementById('user-actions');
+ if(g)g.classList.add('hidden'); if(u)u.classList.remove('hidden');
+ var n=document.getElementById('nav-user-name'); if(n)n.textContent=d.user.name;
+ var a=document.getElementById('nav-user-avatar'); if(a)a.textContent=(d.user.name||'ک').trim()[0];
+}).catch(function(){});
+if(new URLSearchParams(location.search).get('login')==='1'){
+ var b=document.getElementById('btn-open-login'); if(b)b.click();
+}
+})();
+</script>
+</body>
+</html>

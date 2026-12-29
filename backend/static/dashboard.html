@@ -1,0 +1,70 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>داشبورد — ویس‌نویس</title>
+<link rel="stylesheet" href="/static/app.css"></head><body>
+<header class="top"><b>ویس‌نویس</b><nav><a href="/">صفحه اصلی</a><a href="#" id="logout">خروج</a></nav></header>
+<main class="wrap">
+<div id="msg"></div>
+<section class="card"><h2 id="hello">داشبورد</h2>
+<p>پلن فعلی: <span class="badge" id="plan">—</span> <small id="expiry"></small></p>
+<p>نرم‌افزار فعلی برای <b>اندروید</b> است؛ نسخه ویندوز به‌زودی می‌آید.</p>
+<p><a class="btn flame" href="/api/download/android" id="dl">دانلود نرم‌افزار اندروید (APK)</a>
+<small id="release"></small></p>
+<h3>فعال‌سازی نرم‌افزار</h3>
+<p>کد فعال‌سازی پس از خرید توسط پشتیبانی ارسال می‌شود؛ اگر هنوز نرسیده، به
+<a href="mailto:hosiinabaszadeh84@gmail.com" dir="ltr">hosiinabaszadeh84@gmail.com</a> پیام بدهید.
+کد را داخل نرم‌افزار وارد کنید؛ بعد از آن تبدیل کاملاً آفلاین انجام می‌شود.</p>
+</section>
+
+<section class="card"><h2>خرید یا تمدید پلن</h2><div class="grid" id="plans"></div>
+<label>کد تخفیف (اگر دارید)<input id="discount" placeholder="مثلاً WELCOME20" dir="ltr" style="text-align:left"></label>
+<button class="btn ghost" id="check-discount">بررسی کد تخفیف</button> <span id="discount-msg"></span>
+<p><small>پلن انتخاب‌شده: <b id="selected">—</b></small></p>
+<button class="btn" id="buy">پرداخت و فعال‌سازی</button></section>
+
+<section class="card"><h2>سفارش‌های من</h2><div id="orders">—</div></section>
+</main>
+<script>window.VISNEVIS_API_BASE=window.VISNEVIS_API_BASE||'';const API_BASE=(window.VISNEVIS_API_BASE||'').replace(/\/$/,'');</script>
+<script>
+const H={'Content-Type':'application/json','X-Requested-With':'visnevis'};
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const planNames={monthly:'ماهیانه',yearly:'سالیانه',lifetime:'دائمی'};
+let selected=new URLSearchParams(location.search).get('plan')||'yearly';
+function msg(t,ok){document.getElementById('msg').innerHTML=`<div class="msg ${ok?'ok':'bad'}">${t}</div>`}
+const paid=new URLSearchParams(location.search).get('paid');
+if(paid==='1')msg('پرداخت انجام شد و اشتراک‌تان فعال است. کد فعال‌سازی توسط پشتیبانی ارسال می‌شود.',true);
+if(paid==='0')msg('پرداخت کامل نشد؛ اگر مبلغی کم شده، خودکار برمی‌گردد.',false);
+async function load(){
+ const r=await fetch(API_BASE+'/api/me',{credentials:'include'}); if(r.status===401){location.href='/?login=1';return}
+ const d=await r.json();
+ document.getElementById('hello').textContent='سلام '+d.user.name;
+ const ent=d.entitlement;
+ document.getElementById('plan').textContent=ent?planNames[ent.plan_code]||ent.plan_code:'بدون اشتراک (تست ۶۰ دقیقه‌ای داخل اپ رایگان است)';
+ document.getElementById('expiry').textContent=ent?(ent.expires_at?'تا '+new Date(ent.expires_at).toLocaleDateString('fa-IR'):'بدون انقضا'):'';
+ document.getElementById('release').textContent=d.release?`نسخه ${d.release.version} — ${(d.release.size/1048576).toFixed(1)} مگابایت`:'فایل نصبی به‌زودی روی سرور قرار می‌گیرد.';
+ document.getElementById('orders').innerHTML=d.orders.length?
+  '<table><tr><th>شماره</th><th>پلن</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr>'+
+  d.orders.map(o=>`<tr><td>${o.id}</td><td>${planNames[o.plan_code]||o.plan_code}</td><td>${fa(o.total_amount)} تومان</td><td>${o.status==='paid'?'پرداخت‌شده':o.status==='failed'?'ناموفق':'در انتظار'}</td><td>${new Date(o.created_at).toLocaleDateString('fa-IR')}</td></tr>`).join('')+'</table>'
+  :'هنوز سفارشی ندارید.';
+ const pr=await (await fetch(API_BASE+'/api/plans',{credentials:'include'})).json();
+ document.getElementById('plans').innerHTML=pr.plans.map(p=>
+  `<div class="card" style="margin:0"><h3>${p.title}</h3><div class="price">${fa(p.price_toman)} تومان</div><p><small>${p.descr}</small></p>
+   <button class="btn ${selected===p.code?'flame':'ghost'}" data-plan="${p.code}">انتخاب</button></div>`).join('');
+ document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{selected=b.dataset.plan;load()});
+ document.getElementById('selected').textContent=planNames[selected]||selected;
+}
+document.getElementById('check-discount').onclick=async()=>{
+ const code=document.getElementById('discount').value.trim(); if(!code)return;
+ const r=await fetch(API_BASE+'/api/discount/check',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({plan_code:selected,code})});
+ const d=await r.json();
+ document.getElementById('discount-msg').textContent=r.ok?
+  `تخفیف ${fa(d.discount_amount)} تومان — قابل پرداخت: ${fa(d.total_amount)} تومان`:(d.error||'کد معتبر نیست.');
+};
+document.getElementById('buy').onclick=async e=>{
+ e.target.disabled=true;
+ const r=await fetch(API_BASE+'/api/checkout',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({plan_code:selected,discount_code:document.getElementById('discount').value.trim()||null})});
+ const d=await r.json();
+ if(r.ok)location.href=d.pay_url.startsWith('/')?API_BASE+d.pay_url:d.pay_url; else{msg(d.error||'خطا در ساخت سفارش.',false);e.target.disabled=false}
+};
+document.getElementById('logout').onclick=async e=>{e.preventDefault();await fetch(API_BASE+'/api/auth/logout',{credentials:'include',method:'POST',headers:H});location.href='/'};
+load();
+</script></body></html>

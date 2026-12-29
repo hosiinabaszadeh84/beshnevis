@@ -457,7 +457,7 @@ html{scroll-behavior:auto}
 </section>
 </main>
 
-<footer><div class="wrap"><span>ویس‌نویس، تبدیل صوت و ویدیو به متن</span><span><a href="#speed-12x">سرعت ۱۲×</a>　<a href="#interactive-test">تست تعاملی</a>　<a href="#pricing">تعرفه‌ها</a></span></div><div class="wrap" style="padding-top:10px"><span><a href="/about">درباره ما</a> <a href="/contact">تماس با ما</a> <a href="/terms">قوانین</a> <a href="/privacy">حریم خصوصی</a> <a href="/refund">بازگشت وجه</a></span></div><div class="creator-box" style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);text-align:center;line-height:2">
+<footer><div class="wrap"><span>ویس‌نویس، تبدیل صوت و ویدیو به متن</span><span><a href="#speed-12x">سرعت ۱۲×</a>　<a href="#interactive-test">تست تعاملی</a>　<a href="#pricing">تعرفه‌ها</a></span></div><div class="wrap" style="padding-top:10px"><span><a href="https://visnevis-api.onrender.com/about">درباره ما</a> <a href="https://visnevis-api.onrender.com/contact">تماس با ما</a> <a href="https://visnevis-api.onrender.com/terms">قوانین</a> <a href="https://visnevis-api.onrender.com/privacy">حریم خصوصی</a> <a href="https://visnevis-api.onrender.com/refund">بازگشت وجه</a></span></div><div class="creator-box" style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);text-align:center;line-height:2">
 <p style="margin:0">سازنده و توسعه‌دهنده: <strong>حسین عباس‌زاده</strong></p>
 <p style="margin:0">پشتیبانی: <a href="mailto:hosiinabaszadeh84@gmail.com" dir="ltr">hosiinabaszadeh84@gmail.com</a></p>
 </div></footer>
@@ -1016,14 +1016,16 @@ html{scroll-behavior:auto}
   
 </script>
 
+<script>window.VISNEVIS_API_BASE='https://visnevis-api.onrender.com';</script>
 <script>
 (function(){
 'use strict';
+var API_BASE=(window.VISNEVIS_API_BASE||'').replace(/\/$/,'');
 var H={'Content-Type':'application/json','X-Requested-With':'visnevis'};
 var planMap={'تست رایگان یک ساعته':'trial','ماهیانه ۲۹۰ هزار تومان':'monthly',
  'سالیانه ۱ میلیون و ۷۸۰':'yearly','دائمی ۲ میلیون و ۸۰۰':'lifetime'};
 function showErr(id,msg){var e=document.getElementById(id);if(e){e.textContent=msg;e.classList.remove('hidden');}}
-async function post(url,body){var r=await fetch(url,{method:'POST',headers:H,body:JSON.stringify(body)});
+async function post(url,body){var r=await fetch(API_BASE+url,{method:'POST',headers:H,credentials:'include',body:JSON.stringify(body)});
  var d={};try{d=await r.json()}catch(_){} return {ok:r.ok,d:d};}
 document.addEventListener('submit',async function(e){
  if(e.target.id==='register-form'){
@@ -1031,14 +1033,14 @@ document.addEventListener('submit',async function(e){
   var plan=planMap[document.getElementById('reg-plan').value]||'trial';
   var res=await post('/api/auth/register',{name:document.getElementById('reg-name').value,
    contact:document.getElementById('reg-contact').value,password:document.getElementById('reg-password').value});
-  if(res.ok){location.href=plan==='trial'?'/dashboard':'/dashboard?plan='+plan;}
+  if(res.ok){location.href=API_BASE+(plan==='trial'?'/dashboard':'/dashboard?plan='+plan);}
   else showErr('reg-error',res.d.error||'ثبت‌نام انجام نشد.');
  }
  if(e.target.id==='login-form'){
   e.preventDefault();e.stopPropagation();
   var res2=await post('/api/auth/login',{contact:document.getElementById('login-contact').value,
    password:document.getElementById('login-password').value});
-  if(res2.ok)location.href='/dashboard';
+  if(res2.ok)location.href=API_BASE+'/dashboard';
   else showErr('login-error',res2.d.error||'ورود انجام نشد.');
  }
  if(e.target.id==='waitlist-form'){
@@ -1048,11 +1050,11 @@ document.addEventListener('submit',async function(e){
  }
 },true);
 document.addEventListener('click',function(e){
- if(e.target.closest&&e.target.closest('#btn-open-dashboard')){e.preventDefault();e.stopPropagation();location.href='/dashboard';}
+ if(e.target.closest&&e.target.closest('#btn-open-dashboard')){e.preventDefault();e.stopPropagation();location.href=API_BASE+'/dashboard';}
  if(e.target.closest&&e.target.closest('#btn-logout')){e.preventDefault();e.stopPropagation();
-  fetch('/api/auth/logout',{method:'POST',headers:H}).then(function(){location.reload();});}
+  fetch(API_BASE+'/api/auth/logout',{method:'POST',headers:H,credentials:'include'}).then(function(){location.reload();});}
 },true);
-fetch('/api/me').then(function(r){return r.ok?r.json():null}).then(function(d){
+fetch(API_BASE+'/api/me',{credentials:'include'}).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d)return;
  var g=document.getElementById('guest-actions'),u=document.getElementById('user-actions');
  if(g)g.classList.add('hidden'); if(u)u.classList.remove('hidden');

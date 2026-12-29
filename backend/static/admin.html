@@ -1,0 +1,86 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت — ویس‌نویس</title>
+<link rel="stylesheet" href="/static/app.css"></head><body>
+<header class="top"><b>پنل مدیریت ویس‌نویس</b><nav><a href="/">سایت</a><a href="/dashboard">داشبورد</a></nav></header>
+<main class="wrap"><div id="msg"></div>
+<section class="card"><h2>کد تخفیف</h2>
+<div class="grid">
+<label>کد<input id="d-code" dir="ltr" placeholder="WELCOME20"></label>
+<label>نوع<select id="d-kind"><option value="percent">درصدی</option><option value="fixed">مبلغ ثابت (تومان)</option></select></label>
+<label>مقدار<input id="d-value" type="number" value="20"></label>
+<label>تاریخ انقضا<input id="d-exp" type="date"></label>
+<label>سقف استفاده کل (خالی=نامحدود)<input id="d-max" type="number"></label>
+<label>سقف هر کاربر<input id="d-per" type="number" value="1"></label>
+<label>فقط این پلن<select id="d-plan"><option value="">همه پلن‌ها</option><option value="monthly">ماهیانه</option><option value="yearly">سالیانه</option><option value="lifetime">دائمی</option></select></label>
+<label>حداقل مبلغ سفارش (تومان)<input id="d-min" type="number" value="0"></label>
+<label>فعال<select id="d-active"><option value="1">بله</option><option value="0">خیر</option></select></label>
+</div><button class="btn" id="d-save">ذخیره کد تخفیف</button>
+<div id="discounts" style="margin-top:14px"></div></section>
+
+<section class="card"><h2>قیمت پلن‌ها</h2><div id="plans"></div></section>
+
+<section class="card"><h2>فعال‌سازی دستی اشتراک کاربر</h2>
+<div class="grid"><label>موبایل/ایمیل کاربر<input id="g-contact"></label>
+<label>پلن<select id="g-plan"><option value="monthly">ماهیانه</option><option value="yearly">سالیانه</option><option value="lifetime">دائمی</option></select></label></div>
+<button class="btn" id="g-save">فعال کن</button> <span id="g-msg"></span></section>
+
+<section class="card"><h2>بارگذاری فایل نصبی اندروید (APK)</h2>
+<div class="grid"><label>نسخه<input id="r-version" value="1.0"></label>
+<label>فایل APK<input id="r-file" type="file" accept=".apk"></label></div>
+<button class="btn flame" id="r-save">بارگذاری</button> <span id="r-msg"></span>
+<div id="releases"></div></section>
+
+<section class="card"><h2>سفارش‌ها</h2><div id="orders"></div></section>
+<section class="card"><h2>کاربران</h2><p>در صف انتظار نسخه ویندوز: <b id="waitlist">۰</b> نفر</p><div id="users"></div></section>
+</main>
+<script>window.VISNEVIS_API_BASE=window.VISNEVIS_API_BASE||'';const API_BASE=(window.VISNEVIS_API_BASE||'').replace(/\/$/,'');</script>
+<script>
+const H={'Content-Type':'application/json','X-Requested-With':'visnevis'};
+const fa=n=>Number(n).toLocaleString('fa-IR');
+function msg(t,ok=true){document.getElementById('msg').innerHTML=`<div class="msg ${ok?'ok':'bad'}">${t}</div>`}
+async function load(){
+ const r=await fetch(API_BASE+'/api/admin/overview',{credentials:'include'});
+ if(!r.ok){msg('دسترسی مدیریت ندارید؛ اول با حساب مدیر وارد شوید.',false);return}
+ const d=await r.json();
+ document.getElementById('discounts').innerHTML=d.discounts.length?
+  '<table><tr><th>کد</th><th>مقدار</th><th>استفاده</th><th>انقضا</th><th>وضعیت</th></tr>'+
+  d.discounts.map(x=>`<tr><td dir="ltr">${x.code}</td><td>${x.kind==='percent'?fa(x.value)+'٪':fa(x.value)+' تومان'}</td><td>${fa(x.used_count)}${x.max_uses?' / '+fa(x.max_uses):''}</td><td>${x.expires_at?new Date(x.expires_at).toLocaleDateString('fa-IR'):'—'}</td><td>${x.active?'فعال':'غیرفعال'}</td></tr>`).join('')+'</table>':'کدی ساخته نشده.';
+ document.getElementById('plans').innerHTML=d.plans.map(p=>
+  `<div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><label style="flex:1">${p.title} (تومان)<input type="number" id="price-${p.code}" value="${p.price_toman}"></label>
+   <button class="btn ghost" data-price="${p.code}">ذخیره قیمت</button></div>`).join('');
+ document.querySelectorAll('[data-price]').forEach(b=>b.onclick=async()=>{
+   await fetch(API_BASE+'/api/admin/plans',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({code:b.dataset.price,price_toman:+document.getElementById('price-'+b.dataset.price).value,active:true})});
+   msg('قیمت ذخیره شد.');load();});
+ document.getElementById('orders').innerHTML=d.orders.length?
+  '<table><tr><th>شماره</th><th>کاربر</th><th>پلن</th><th>مبلغ</th><th>وضعیت</th><th>درگاه</th></tr>'+
+  d.orders.map(o=>`<tr><td>${o.id}</td><td>${o.user_id}</td><td>${o.plan_code}</td><td>${fa(o.total_amount)}</td><td>${o.status}</td><td>${o.gateway||''}</td></tr>`).join('')+'</table>':'سفارشی نیست.';
+ document.getElementById('users').innerHTML='<table><tr><th>نام</th><th>موبایل/ایمیل</th><th>ثبت‌نام</th></tr>'+
+  d.users.map(u=>`<tr><td>${u.name||''}${u.is_admin?' (مدیر)':''}</td><td>${u.contact}</td><td>${new Date(u.created_at).toLocaleDateString('fa-IR')}</td></tr>`).join('')+'</table>';
+ document.getElementById('waitlist').textContent=fa(d.waitlist_count);
+ document.getElementById('releases').innerHTML=d.releases.map(x=>`<p>اندروید نسخه ${x.version} — ${(x.size/1048576).toFixed(1)} مگابایت</p>`).join('');
+}
+document.getElementById('d-save').onclick=async()=>{
+ const exp=document.getElementById('d-exp').value;
+ const body={code:document.getElementById('d-code').value,kind:document.getElementById('d-kind').value,
+  value:+document.getElementById('d-value').value,expires_at:exp?new Date(exp).toISOString():null,
+  max_uses:document.getElementById('d-max').value?+document.getElementById('d-max').value:null,
+  max_per_user:+document.getElementById('d-per').value||1,plan_code:document.getElementById('d-plan').value||null,
+  min_amount:+document.getElementById('d-min').value||0,active:document.getElementById('d-active').value==='1'};
+ const r=await fetch(API_BASE+'/api/admin/discounts',{credentials:'include',method:'POST',headers:H,body:JSON.stringify(body)});
+ const d=await r.json(); msg(r.ok?'کد تخفیف ذخیره شد.':d.error,r.ok); if(r.ok)load();
+};
+document.getElementById('g-save').onclick=async()=>{
+ const r=await fetch(API_BASE+'/api/admin/grant',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({contact:document.getElementById('g-contact').value,plan_code:document.getElementById('g-plan').value})});
+ const d=await r.json();
+ document.getElementById('g-msg').textContent=r.ok?d.message:d.error;
+};
+document.getElementById('r-save').onclick=async()=>{
+ const f=document.getElementById('r-file').files[0]; if(!f)return;
+ const fd=new FormData(); fd.append('file',f);
+ const r=await fetch(API_BASE+'/api/admin/release/android?version='+encodeURIComponent(document.getElementById('r-version').value),
+  {method:'POST',headers:{'X-Requested-With':'visnevis'},credentials:'include',body:fd});
+ const d=await r.json();
+ document.getElementById('r-msg').textContent=r.ok?'بارگذاری شد.':d.error; if(r.ok)load();
+};
+load();
+</script></body></html>
