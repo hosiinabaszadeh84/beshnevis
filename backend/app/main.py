@@ -46,6 +46,7 @@ class _PgCursor:
         return self._row["id"] if self._row else None
     def fetchone(self): return self._cur.fetchone()
     def fetchall(self): return self._cur.fetchall()
+    def __iter__(self): return iter(self._cur.fetchall())
 
 class _PgConn:
     """Wrapper Postgres: ? به %s، INSERT OR IGNORE به ON CONFLICT DO NOTHING و RETURNING id برای lastrowid."""
