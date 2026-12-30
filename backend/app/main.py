@@ -626,8 +626,9 @@ async def admin_page(): return page("admin.html")
 async def healthz(): return {"ok": True, "env": APP_ENV}
 
 LEGAL = {
-    "about": ("درباره ما", "ویس‌نویس نرم‌افزار تبدیل صوت و ویدیو به متن فارسی است که کاملاً آفلاین و روی دستگاه خود کاربر کار می‌کند؛ فایل صوتی برای تبدیل به هیچ سروری ارسال نمی‌شود. نسخه فعلی برای اندروید است و نسخه ویندوز در دست ساخت است.\n\nنام و نام خانوادگی صاحب کسب‌وکار: [نام حسین — تکمیل شود]\nنشانی: [نشانی — تکمیل شود]\nشناسه/کد ملی یا شناسه اقتصادی: [تکمیل شود]"),
-    "contact": ("تماس با ما", "پشتیبانی ویس‌نویس:\nایمیل: [ایمیل پشتیبانی — تکمیل شود]\nتلفن: [شماره تماس — تکمیل شود]\nنشانی: [نشانی — تکمیل شود]\nساعات پاسخ‌گویی: [تکمیل شود]"),
+    "about": ("درباره ما", "ویس‌نویس نرم‌افزار تبدیل صوت و ویدیو به متن فارسی است که کاملاً آفلاین و روی دستگاه خود کاربر کار می‌کند؛ فایل صوتی برای تبدیل به هیچ سروری ارسال نمی‌شود. نسخه فعلی برای اندروید است و نسخه ویندوز در دست ساخت است.\n\nسازنده و توسعه‌دهنده: حسین عباس‌زاده خرمشاهی\nنشانی: [نشانی — تکمیل شود]\nشناسه/کد ملی یا شناسه اقتصادی: [تکمیل شود]"),
+    "contact": ("تماس با ما", "پشتیبانی ویس‌نویس:\nایمیل: hosiinabaszadeh84@gmail.com
+ایتا: https://eitaa.com/H_o_s_e_i_i_n\nتلفن: [شماره تماس — تکمیل شود]\nنشانی: [نشانی — تکمیل شود]\nساعات پاسخ‌گویی: [تکمیل شود]"),
     "terms": ("قوانین و مقررات", "۱) خرید اشتراک به معنای پذیرش این قوانین است.\n۲) هر اشتراک روی تعداد دستگاه مشخص‌شده در همان پلن فعال می‌شود.\n۳) اشتراک و کد فعال‌سازی شخصی است و انتقال آن به دیگران مجاز نیست.\n۴) تبدیل فایل‌ها داخل نرم‌افزار و آفلاین انجام می‌شود؛ سرعت تبدیل به قدرت دستگاه کاربر بستگی دارد.\n۵) دانلود نرم‌افزار و فعال‌سازی اولیه به اینترنت نیاز دارد؛ پس از آن تبدیل بدون اینترنت انجام می‌شود.\n۶) تست رایگان شامل ۶۰ دقیقه تبدیل داخل نرم‌افزار است.\n[بندهای تکمیلی با نظر صاحب کسب‌وکار — تکمیل شود]"),
     "privacy": ("حریم خصوصی", "فایل‌های صوتی و ویدیویی شما هرگز به سرور ما ارسال نمی‌شود؛ تبدیل کاملاً روی دستگاه خودتان و آفلاین انجام می‌شود.\nاطلاعاتی که نگه می‌داریم: نام، شماره موبایل یا ایمیل، سفارش‌ها و وضعیت اشتراک؛ فقط برای ارائه خدمت و پشتیبانی.\nرمز عبور به‌صورت هش‌شده ذخیره می‌شود و قابل بازیابی نیست.\nاطلاعات شما به شخص ثالث فروخته نمی‌شود.\n[جزئیات تکمیلی — تکمیل شود]"),
     "refund": ("شرایط بازگشت وجه", "اگر نرم‌افزار روی دستگاه شما اجرا نشود و پشتیبانی نتواند مشکل را حل کند، تا [۷] روز پس از خرید وجه بازگردانده می‌شود.\nدرخواست بازگشت از راه ایمیل پشتیبانی ثبت می‌شود و پس از بررسی، مبلغ به همان کارت پرداخت‌کننده برمی‌گردد.\n[شرایط دقیق نهایی — با نظر صاحب کسب‌وکار تکمیل شود]"),
@@ -638,10 +639,31 @@ async def legal(slug: str):
     if slug not in LEGAL: return HTMLResponse("صفحه پیدا نشد.", status_code=404)
     title, body = LEGAL[slug]
     paras = "".join(f"<p>{line}</p>" for line in body.split("\n") if line.strip())
+    nav = "".join(f'<a href="/{k}"{" class=on" if k==slug else ""}>{v[0]}</a>' for k, v in LEGAL.items())
     return f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — ویس‌نویس</title>
-    <link rel="stylesheet" href="/static/app.css"></head><body><main class="legal">
-    <a href="/">← بازگشت به ویس‌نویس</a><h1>{title}</h1>{paras}</main></body></html>"""
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — ویس‌نویس</title>
+<style>
+@font-face{{font-family:Vazir;src:local('Vazirmatn'),local('Vazir')}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:Vazir,Tahoma,sans-serif;background:linear-gradient(180deg,#14165C 0,#0C0F3D 240px,#F4F5FC 240px);color:#1B1C4D;min-height:100vh}}
+.wrap{{max-width:760px;margin:0 auto;padding:34px 18px 60px}}
+.logo{{color:#fff;font-weight:900;font-size:1.35rem;text-decoration:none}}
+.logo i{{display:inline-block;width:5px;height:20px;border-radius:3px;background:#FF6A2B;margin-inline-end:16px;vertical-align:-3px;box-shadow:9px 0 0 #FFC43D,18px 0 0 #3EE8C5}}
+h1{{color:#fff;font-size:2.1rem;margin:26px 0 18px}}
+nav{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}}
+nav a{{color:#E7E8FF;text-decoration:none;font-size:.85rem;font-weight:700;padding:8px 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px}}
+nav a.on{{background:#FF6A2B;border-color:#FF6A2B;color:#fff}}
+.card{{background:#fff;border-radius:22px;padding:30px 28px;box-shadow:0 18px 50px rgba(12,15,61,.14);line-height:2.15;font-size:1rem}}
+.card p{{margin:0 0 14px}}.card p:last-child{{margin:0}}
+.back{{display:inline-block;margin-top:24px;color:#2A2BD9;font-weight:800;text-decoration:none}}
+.foot{{text-align:center;color:#8A8EC4;font-size:.85rem;margin-top:34px;line-height:2}}
+</style></head><body><div class="wrap">
+<a class="logo" href="/"><i></i>ویس‌نویس</a>
+<h1>{title}</h1>
+<nav>{nav}</nav>
+<div class="card">{paras}</div>
+<a class="back" href="/">← بازگشت به صفحه اصلی</a>
+<div class="foot">سازنده و توسعه‌دهنده: حسین عباس‌زاده<br>پشتیبانی: <span dir="ltr">hosiinabaszadeh84@gmail.com</span></div>
+</div></body></html>"""
 
 if STATIC.exists():
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
