@@ -290,7 +290,18 @@ footer .flinks a{min-height:44px;display:inline-flex;align-items:center}
  .facts{font-size:.95rem}
 }
 </style>
-<style>@media(max-width:560px){.bar{padding-inline:16px}.acts{margin-inline-start:auto}#btn-mobile-menu{margin-inline-start:2px;flex:none}}</style></head>
+<style>@media(max-width:560px){.bar{padding-inline:16px}.acts{margin-inline-start:auto}#btn-mobile-menu{margin-inline-start:2px;flex:none}}</style><style>
+.feat-hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.feat-hero .fh{border-radius:24px;padding:26px 24px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(12,15,61,.22)}
+.feat-hero .fh.lang{background:linear-gradient(135deg,#2A2BD9,#14165C 70%)}
+.feat-hero .fh.bg{background:linear-gradient(135deg,#FF6A2B,#E64A12 75%)}
+.feat-hero .fh::after{content:"";position:absolute;inset:auto -30px -46px auto;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.13)}
+.feat-hero b{display:block;font-size:1.45rem;font-weight:900;margin-bottom:8px}
+.feat-hero p{margin:0;line-height:2;opacity:.94;font-size:.98rem}
+.feat-hero .chips2{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.feat-hero .chips2 span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 16px;border-radius:999px;font-weight:800;font-size:.9rem}
+@media(max-width:640px){.feat-hero{grid-template-columns:1fr}.feat-hero b{font-size:1.3rem}}
+</style></head>
 <body>
 <div id="toast-container" role="status" aria-live="polite"></div>
 
@@ -400,15 +411,17 @@ footer .flinks a{min-height:44px;display:inline-flex;align-items:center}
     <p class="offline-lead">ویس‌نویس یک نرم‌افزار است، نه یک سایت آپلود. یک بار دانلود و فعالش می‌کنید؛
     بعد از آن، هر فایل صوتی یا ویدیویی را همان‌جا روی گوشی خودتان و بدون اینترنت به متن تبدیل می‌کنید.
     جلسه، مصاحبه و درس شما به هیچ سروری فرستاده نمی‌شود.</p>
-    <div class="offline-grid">
+    <div class="feat-hero">
+<div class="fh lang"><b>فارسی + عربی + مخلوط</b><p>درس حوزوی، منبر، سخنرانی و مصاحبه؛ هرجا فارسی و عربی قاطی می‌شود، ویس‌نویس هر دو را می‌فهمد و متن تمیز تحویل می‌دهد.</p><div class="chips2"><span>فارسی</span><span>عربی</span><span>مخلوط فارسی‌ـ‌عربی</span></div></div>
+<div class="fh bg"><b>پردازش در پس‌زمینه</b><p>تبدیل را شروع کنید و گوشی را کنار بگذارید؛ از برنامه بیرون بیایید، کارتان را بکنید، متن در پس‌زمینه آماده می‌شود.</p><div class="chips2"><span>بدون نگه‌داشتن گوشی</span><span>متن آماده، بدون انتظار</span></div></div>
+</div>
+<div class="offline-grid">
       <div>
         <div class="offline-cards">
           <div class="offline-card"><b>حریم خصوصی واقعی</b>فایل حساس آپلود نمی‌شود؛ چون اصلاً جایی برای آپلود وجود ندارد. متن هم روی گوشی خودتان می‌ماند.</div>
           <div class="offline-card"><b>سفر، قطعی، اینترنت ضعیف</b>هواپیما، روستا، جاده یا وسط قطعی اینترنت؛ تبدیل ادامه دارد، چون به شبکه وابسته نیست.</div>
           <div class="offline-card"><b>بدون هزینه اینترنت</b>برای هر فایل، حجم و پول اینترنت مصرف نمی‌کنید و منتظر آپلود فایل سنگین نمی‌مانید.</div>
         </div>
-        <div class="offline-card"><b>فارسی، عربی و مخلوط</b>متن فارسی، عربی و فایل‌های مخلوط فارسی‌ـ‌عربی مثل درس و منبر را تبدیل می‌کند.</div>
-          <div class="offline-card"><b>پردازش در پس‌زمینه</b>تبدیل را شروع کنید و از برنامه بیرون بیایید؛ پردازش در پس‌زمینه ادامه دارد و متن آماده می‌شود.</div>
         <div class="offline-scenes">
           <span>جلسه محرمانه کاری</span><span>مصاحبه پژوهشی</span><span>درس و سخنرانی</span>
           <span>سفر و پرواز</span><span>روستا و اینترنت ضعیف</span>
