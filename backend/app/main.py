@@ -27,8 +27,8 @@ COOKIE_SECURE = os.getenv("COOKIE_SECURE", "1" if BASE_URL.startswith("https") e
 PLAN_DAYS = {"monthly": 30, "yearly": 365, "lifetime": None}
 DEFAULT_PLANS = [
     ("monthly", "ماهیانه", 290_000, "یک ماه دسترسی کامل، تبدیل نامحدود آفلاین"),
-    ("yearly", "سالیانه", 1_780_000, "دوازده ماه دسترسی کامل، تبدیل نامحدود آفلاین"),
-    ("lifetime", "دائمی", 2_800_000, "پرداخت یک‌بار، دسترسی همیشگی و آپدیت رایگان"),
+    ("yearly", "سالیانه", 990_000, "دوازده ماه دسترسی کامل، تبدیل نامحدود آفلاین"),
+    ("lifetime", "دائمی", 1_190_000, "پرداخت یک‌بار، دسترسی همیشگی و آپدیت رایگان"),
 ]
 
 def now(): return datetime.now(timezone.utc)
