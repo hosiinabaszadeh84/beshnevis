@@ -120,7 +120,7 @@ def init_db():
             if not row:
                 c.execute("INSERT INTO users(name,contact,password_hash,is_admin,created_at) VALUES (?,?,?,?,?)",
                           ("مدیر", norm_contact(ac), hash_pw(ap), 1, iso(now())))
-            elif not check_pw(ap, row["password_hash"]):
+            elif os.getenv("ADMIN_PASSWORD_ROTATE")=="1" and not check_pw(ap, row["password_hash"]):
                 # رمز محیطی منبع حقیقت مدیر است؛ تغییرش در Render باید روی حساب موجود هم اعمال شود.
                 c.execute("UPDATE users SET is_admin=1,password_hash=? WHERE id=?", (hash_pw(ap), row["id"]))
             else:
@@ -180,7 +180,9 @@ async def security(request: Request, call_next):
 
 from fastapi.middleware.cors import CORSMiddleware
 app.add_middleware(CORSMiddleware,
-                   allow_origins=["https://hosiinabaszadeh84.github.io"],
+                   allow_origins=["https://hosiinabaszadeh84.github.io",
+                   "https://visnevis.s3-website.ir-central1.arvanstorage.ir",
+                   "https://visnevis.s3.ir-central1.arvanstorage.ir"],
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 @app.exception_handler(Exception)
@@ -240,6 +242,21 @@ async def login(request: Request):
             return err("شماره/ایمیل یا رمز عبور درست نیست.", 401)
         token = make_session(c, u["id"]); u = dict(u)
     return session_response({"user": public_user(u)}, token)
+
+
+@app.post("/api/auth/change-password")
+async def change_password(request: Request):
+    u = current_user(request)
+    if not u: return err("وارد نشده‌اید.", 401)
+    b = await request.json()
+    cur, new = b.get("current") or "", b.get("new") or ""
+    if len(new) < 8: return err("رمز تازه باید دست‌کم ۸ نویسه باشد.")
+    with db() as c:
+        row = c.execute("SELECT password_hash FROM users WHERE id=?", (u["id"],)).fetchone()
+        if not row or not check_pw(cur, row["password_hash"]):
+            return err("رمز فعلی درست نیست.", 401)
+        c.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_pw(new), u["id"]))
+    return {"ok": True, "message": "رمز عبور عوض شد."}
 
 @app.post("/api/auth/logout")
 async def logout(request: Request):

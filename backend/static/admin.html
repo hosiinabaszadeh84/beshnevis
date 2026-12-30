@@ -3,6 +3,10 @@
 <link rel="stylesheet" href="/static/app.css"></head><body>
 <header class="top"><b>پنل مدیریت ویس‌نویس</b><nav><a href="/">سایت</a><a href="/dashboard">داشبورد</a></nav></header>
 <main class="wrap"><div id="msg"></div>
+<section class="card"><h2>تغییر رمز مدیریت</h2>
+<div class="grid"><label>رمز فعلی<input id="pw-cur" type="password" dir="ltr"></label>
+<label>رمز تازه (دست‌کم ۸ نویسه)<input id="pw-new" type="password" dir="ltr"></label></div>
+<button class="btn" id="pw-save">عوض کن</button> <span id="pw-msg"></span></section>
 <section class="card"><h2>کد تخفیف</h2>
 <div class="grid">
 <label>کد<input id="d-code" dir="ltr" placeholder="WELCOME20"></label>
@@ -50,7 +54,8 @@ async function load(){
    <button class="btn ghost" data-price="${p.code}">ذخیره قیمت</button></div>`).join('');
  document.querySelectorAll('[data-price]').forEach(b=>b.onclick=async()=>{
    await fetch(API_BASE+'/api/admin/plans',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({code:b.dataset.price,price_toman:+document.getElementById('price-'+b.dataset.price).value,active:true})});
-   msg('قیمت ذخیره شد.');load();});
+   msg('قیمت ذخیره شد.');
+load();});
  document.getElementById('orders').innerHTML=d.orders.length?
   '<table><tr><th>شماره</th><th>کاربر</th><th>پلن</th><th>مبلغ</th><th>وضعیت</th><th>درگاه</th></tr>'+
   d.orders.map(o=>`<tr><td>${o.id}</td><td>${o.user_id}</td><td>${o.plan_code}</td><td>${fa(o.total_amount)}</td><td>${o.status}</td><td>${o.gateway||''}</td></tr>`).join('')+'</table>':'سفارشی نیست.';
@@ -82,5 +87,11 @@ document.getElementById('r-save').onclick=async()=>{
  const d=await r.json();
  document.getElementById('r-msg').textContent=r.ok?'بارگذاری شد.':d.error; if(r.ok)load();
 };
+document.getElementById('pw-save').onclick=async()=>{
+ const r=await fetch(API_BASE+'/api/auth/change-password',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({current:document.getElementById('pw-cur').value,new:document.getElementById('pw-new').value})});
+ const d=await r.json().catch(()=>({}));
+ document.getElementById('pw-msg').textContent=d.message||d.error||'انجام نشد.';
+};
+
 load();
 </script></body></html>
