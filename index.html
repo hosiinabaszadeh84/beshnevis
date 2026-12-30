@@ -270,7 +270,6 @@ html{scroll-behavior:auto}
 footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:14px}
 footer .wrap span{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center}
 footer a{padding:6px 2px}
-.typing-caret{display:inline-block;width:3px;height:.9em;background:var(--flame);vertical-align:-.1em;margin-inline-start:4px;animation:blink 1s steps(1) infinite}
 </style>
 
 </head>
@@ -1111,17 +1110,23 @@ document.getElementById('receipt-form').onsubmit=async(e)=>{e.preventDefault();
  }catch(err){m.textContent='ارتباط با سرور برقرار نشد؛ فیش را در ایتا بفرستید.';}};
 </script>
 
-<script>
-(function(){var el=document.querySelector('h1 span:last-child');if(!el)return;
-var phrases=['متن تحویل بگیرید','جزوه آماده بگیرید','متن جلسه بگیرید','زیرنویس بگیرید'];
-var caret=document.createElement('i');caret.className='typing-caret';el.after(caret);
-var pi=0,ci=phrases[0].length,del=false;
-function tick(){var p=phrases[pi];
- if(!del){ci++;if(ci>=p.length){ci=p.length;del=true;el.textContent=p;return setTimeout(tick,2200);}}
- else{ci--;if(ci<=0){ci=0;del=false;pi=(pi+1)%phrases.length;}}
- el.textContent=phrases[pi].slice(0,ci);setTimeout(tick,del?45:95);}
-setTimeout(tick,2400);})();
-</script>
 
+
+<script>
+(function(){var c=document.getElementById('hero-wave'),box=document.getElementById('hero-words');if(!c||!box||box.children.length)return;
+var x=c.getContext('2d');var words='سلام به همه دوستان؛ امروز قرار است درباره زمان‌بندی انتشار تصمیم بگیریم. سرعت پردازش به ۱۲ برابر زمان پخش رسیده است.'.split(' ');
+var i=0,t=0;function add(){var s=document.createElement('span');s.textContent=words[i++%words.length];box.appendChild(s);if(box.children.length>14)box.firstChild.remove();}
+for(var k=0;k<4;k++)add();
+function draw(){var w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+ x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ for(var px=(t%11)-11;px<w;px+=11){var n=(px-t)*0.021;
+  var a=Math.abs(Math.sin(n)*Math.sin(n*0.37+1)+Math.sin(n*2.3)*0.35);
+  var bh=6+a*h*0.55*(0.25+0.75*Math.max(0,px/w));
+  x.globalAlpha=Math.max(0.1,px/w);x.fillStyle=px>w*0.72?'#FFC43D':'#3EE8C5';
+  x.fillRect(px,(h-bh)/2,5,bh);}
+ t+=1.4;requestAnimationFrame(draw);}
+draw();setInterval(function(){if(!document.hidden)add();},520);})();
+</script>
 </body>
 </html>
