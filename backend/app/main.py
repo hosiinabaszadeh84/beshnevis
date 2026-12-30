@@ -643,22 +643,25 @@ async def legal(slug: str):
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — ویس‌نویس</title>
 <style>
 @font-face{{font-family:Vazir;src:local('Vazirmatn'),local('Vazir')}}
-*{{box-sizing:border-box}}body{{margin:0;font-family:Vazir,Tahoma,sans-serif;background:linear-gradient(180deg,#14165C 0,#0C0F3D 240px,#F4F5FC 240px);color:#1B1C4D;min-height:100vh}}
-.wrap{{max-width:760px;margin:0 auto;padding:34px 18px 60px}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:Vazir,Tahoma,sans-serif;background:#F4F5FC;color:#1B1C4D;min-height:100vh}}
+.topbg{{background:linear-gradient(180deg,#14165C,#0C0F3D);padding:34px 0 30px}}
+.wrap{{max-width:760px;margin:0 auto;padding:0 18px}}
+.main{{padding:26px 18px 60px}}
 .logo{{color:#fff;font-weight:900;font-size:1.35rem;text-decoration:none}}
-.logo i{{display:inline-block;width:5px;height:20px;border-radius:3px;background:#FF6A2B;margin-inline-end:16px;vertical-align:-3px;box-shadow:9px 0 0 #FFC43D,18px 0 0 #3EE8C5}}
+.logo i{{display:inline-block;width:5px;height:20px;border-radius:3px;background:#FF6A2B;margin-inline:20px 8px;vertical-align:-3px;box-shadow:9px 0 0 #FFC43D,18px 0 0 #3EE8C5}}
 h1{{color:#fff;font-size:2.1rem;margin:26px 0 18px}}
 nav{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}}
-nav a{{color:#E7E8FF;text-decoration:none;font-size:.85rem;font-weight:700;padding:8px 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px}}
+nav a{{color:#E7E8FF;text-decoration:none;font-size:.88rem;font-weight:700;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:999px}}
 nav a.on{{background:#FF6A2B;border-color:#FF6A2B;color:#fff}}
 .card{{background:#fff;border-radius:22px;padding:30px 28px;box-shadow:0 18px 50px rgba(12,15,61,.14);line-height:2.15;font-size:1rem}}
 .card p{{margin:0 0 14px}}.card p:last-child{{margin:0}}
 .back{{display:inline-block;margin-top:24px;color:#2A2BD9;font-weight:800;text-decoration:none}}
 .foot{{text-align:center;color:#8A8EC4;font-size:.85rem;margin-top:34px;line-height:2}}
-</style></head><body><div class="wrap">
+</style></head><body><div class="topbg"><div class="wrap">
 <a class="logo" href="/"><i></i>ویس‌نویس</a>
 <h1>{title}</h1>
 <nav>{nav}</nav>
+</div></div><div class="wrap main">
 <div class="card">{paras}</div>
 <a class="back" href="/">← بازگشت به صفحه اصلی</a>
 <div class="foot">سازنده و توسعه‌دهنده: حسین عباس‌زاده<br>پشتیبانی: <span dir="ltr">hosiinabaszadeh84@gmail.com</span></div>
