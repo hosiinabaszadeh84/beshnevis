@@ -1227,5 +1227,18 @@ function draw(){var w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio
  t+=1.4;requestAnimationFrame(draw);}
 draw();setInterval(function(){if(!document.hidden)add();},520);})();
 </script>
-</body>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('button,a').forEach(function(el){
+  if(el.textContent.includes('تست رایگان') && !el.dataset.dlAdded){
+   el.dataset.dlAdded='1';
+   var a=document.createElement('a');
+   a.href='https://github.com/hosiinabaszadeh84/visnevis/releases/download/v5.6-test/VoiceNevis-5.6-test.apk';
+   a.textContent='دانلود نرم‌افزار';
+   a.className=el.className; a.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin-inline-start:10px;text-decoration:none';
+   el.after(a);
+  }
+ });
+});
+</script></body>
 </html>
