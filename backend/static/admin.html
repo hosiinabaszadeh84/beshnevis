@@ -34,6 +34,7 @@
 <button class="btn flame" id="r-save">بارگذاری</button> <span id="r-msg"></span>
 <div id="releases"></div></section>
 
+<section class="card"><h2>فیش‌های پرداخت</h2><div id="receipts"></div></section>
 <section class="card"><h2>سفارش‌ها</h2><div id="orders"></div></section>
 <section class="card"><h2>کاربران</h2><p>در صف انتظار نسخه ویندوز: <b id="waitlist">۰</b> نفر</p><div id="users"></div></section>
 </main>
@@ -56,6 +57,7 @@ async function load(){
    await fetch(API_BASE+'/api/admin/plans',{credentials:'include',method:'POST',headers:H,body:JSON.stringify({code:b.dataset.price,price_toman:+document.getElementById('price-'+b.dataset.price).value,active:true})});
    msg('قیمت ذخیره شد.');
 load();});
+ document.getElementById('receipts').innerHTML=(d.receipts&&d.receipts.length)?'<table><tr><th>نام</th><th>تماس</th><th>پلن</th><th>تاریخ</th><th>فیش</th></tr>'+d.receipts.map(x=>`<tr><td>${x.name}</td><td>${x.contact}</td><td>${x.plan_code}</td><td>${new Date(x.created_at).toLocaleDateString('fa-IR')}</td><td><a href="${API_BASE}/api/admin/receipt/${x.id}" target="_blank">دانلود</a></td></tr>`).join('')+'</table>':'فیشی نیامده.';
  document.getElementById('orders').innerHTML=d.orders.length?
   '<table><tr><th>شماره</th><th>کاربر</th><th>پلن</th><th>مبلغ</th><th>وضعیت</th><th>درگاه</th></tr>'+
   d.orders.map(o=>`<tr><td>${o.id}</td><td>${o.user_id}</td><td>${o.plan_code}</td><td>${fa(o.total_amount)}</td><td>${o.status}</td><td>${o.gateway||''}</td></tr>`).join('')+'</table>':'سفارشی نیست.';

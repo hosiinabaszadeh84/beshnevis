@@ -50,7 +50,7 @@ class _PgCursor:
 
 class _PgConn:
     """Wrapper Postgres: ? به %s، INSERT OR IGNORE به ON CONFLICT DO NOTHING و RETURNING id برای lastrowid."""
-    _ID_TABLES = {"users", "discounts", "orders", "otp", "waitlist", "releases", "audit"}
+    _ID_TABLES = {"users", "discounts", "orders", "otp", "waitlist", "releases", "audit", "receipts"}
     def __init__(self, conn): self._conn = conn
     def execute(self, sql, params=()):
         q = sql.strip()
@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS entitlements(user_id INTEGER PRIMARY KEY, plan_code T
 CREATE TABLE IF NOT EXISTS otp(id INTEGER PRIMARY KEY, contact TEXT, code_hash TEXT, expires_at TEXT, used INTEGER DEFAULT 0, created_at TEXT);
 CREATE TABLE IF NOT EXISTS waitlist(id INTEGER PRIMARY KEY, contact TEXT UNIQUE, platform TEXT DEFAULT 'windows', created_at TEXT);
 CREATE TABLE IF NOT EXISTS releases(id INTEGER PRIMARY KEY, platform TEXT, version TEXT, filename TEXT, size INTEGER, created_at TEXT);
+CREATE TABLE IF NOT EXISTS receipts(id INTEGER PRIMARY KEY, name TEXT, contact TEXT, plan_code TEXT, filename TEXT, content_type TEXT, data TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, actor TEXT, action TEXT, detail TEXT, created_at TEXT);
 """
 
@@ -510,6 +511,32 @@ def require_admin(request):
     u = current_user(request)
     return u if u and u["is_admin"] else None
 
+
+@app.post("/api/receipt")
+async def upload_receipt(request: Request):
+    form = await request.form()
+    name = (form.get("name") or "").strip(); contact = norm_contact(form.get("contact") or "")
+    plan = (form.get("plan_code") or "").strip(); f = form.get("file")
+    if not name or not contact or not f: return err("نام، موبایل/ایمیل و فایل فیش لازم است.")
+    data = await f.read()
+    if len(data) > 5*1024*1024: return err("فایل فیش حداکثر ۵ مگابایت باشد.")
+    import base64
+    with db() as c:
+        c.execute("INSERT INTO receipts(name,contact,plan_code,filename,content_type,data,created_at) VALUES (?,?,?,?,?,?,?)",
+                  (name, contact, plan, f.filename, f.content_type, base64.b64encode(data).decode(), iso(now())))
+    return {"ok": True, "message": "فیش رسید؛ بعد از بررسی، کد فعال‌سازی برایتان ارسال می‌شود."}
+
+@app.get("/api/admin/receipt/{rid}")
+async def admin_receipt(request: Request, rid: int):
+    if not require_admin(request): return err("دسترسی ندارید.", 403)
+    with db() as c:
+        r = c.execute("SELECT filename,content_type,data FROM receipts WHERE id=?", (rid,)).fetchone()
+    if not r: return err("فیش پیدا نشد.", 404)
+    import base64
+    from fastapi.responses import Response
+    return Response(base64.b64decode(r["data"]), media_type=r["content_type"] or "application/octet-stream",
+                    headers={"Content-Disposition": f'attachment; filename="{r["filename"] or "receipt"}"'})
+
 @app.get("/api/admin/overview")
 async def admin_overview(request: Request):
     if not require_admin(request): return err("دسترسی ندارید.", 403)
@@ -521,6 +548,7 @@ async def admin_overview(request: Request):
             "plans": [dict(r) for r in c.execute("SELECT * FROM plans")],
             "waitlist_count": c.execute("SELECT COUNT(*) n FROM waitlist").fetchone()["n"],
             "releases": [dict(r) for r in c.execute("SELECT * FROM releases ORDER BY id DESC")],
+            "receipts": [dict(r) for r in c.execute("SELECT id,name,contact,plan_code,filename,created_at FROM receipts ORDER BY id DESC LIMIT 100")],
         }
 
 @app.post("/api/admin/discounts")
