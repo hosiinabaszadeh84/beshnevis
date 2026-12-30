@@ -272,6 +272,12 @@ footer .wrap span{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:cent
 footer a{padding:6px 2px}
 .typing-caret{display:inline-block;width:3px;height:.9em;background:var(--flame);vertical-align:-.1em;margin-inline-start:4px;animation:blink 1s steps(1) infinite}
 </style>
+
+<style>
+.hero h1 span{display:block;min-height:1.22em}
+.head{animation:headpulse 2.4s ease-in-out infinite}
+@keyframes headpulse{0%,100%{box-shadow:0 0 0 10px rgba(255,106,43,.22),0 0 70px rgba(255,106,43,.75);scale:1}50%{box-shadow:0 0 0 22px rgba(255,106,43,.10),0 0 110px rgba(255,106,43,.95);scale:1.06}}
+</style>
 </head>
 <body>
 <div id="toast-container" role="status" aria-live="polite"></div>
@@ -1120,6 +1126,13 @@ function tick(){var p=phrases[pi];
  else{ci--;if(ci<=0){ci=0;del=false;pi=(pi+1)%phrases.length;}}
  el.textContent=phrases[pi].slice(0,ci);setTimeout(tick,del?45:95);}
 setTimeout(tick,2400);})();
+</script>
+
+<script>
+(function(){var el=document.querySelector('.head');if(!el)return;var done=false;
+function run(){if(done)return;done=true;var n=0;var fa=function(x){return String(x).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});};
+var iv=setInterval(function(){n++;el.textContent=fa(n)+'×';if(n>=12)clearInterval(iv);},110);}
+new IntersectionObserver(function(e){if(e[0].isIntersecting)run();},{threshold:.4}).observe(el);})();
 </script>
 </body>
 </html>
