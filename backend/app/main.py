@@ -122,12 +122,9 @@ def init_db():
                 c.execute("INSERT INTO users(name,contact,password_hash,is_admin,created_at) VALUES (?,?,?,?,?)",
                           ("مدیر", username, hash_pw(ap), 1, iso(now())))
             else:
-                c.execute("UPDATE users SET contact=? WHERE id=?", (username, row["id"]))
-            elif os.getenv("ADMIN_PASSWORD_ROTATE")=="1" and not check_pw(ap, row["password_hash"]):
-                # رمز محیطی منبع حقیقت مدیر است؛ تغییرش در Render باید روی حساب موجود هم اعمال شود.
-                c.execute("UPDATE users SET is_admin=1,password_hash=? WHERE id=?", (hash_pw(ap), row["id"]))
-            else:
-                c.execute("UPDATE users SET is_admin=1 WHERE id=?", (row["id"],))
+                c.execute("UPDATE users SET contact=?,is_admin=1 WHERE id=?", (username, row["id"]))
+                if os.getenv("ADMIN_PASSWORD_ROTATE")=="1" and not check_pw(ap, row["password_hash"]):
+                    c.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_pw(ap), row["id"]))
 
 # ---------- امنیت ----------
 def hash_pw(pw: str) -> str:
