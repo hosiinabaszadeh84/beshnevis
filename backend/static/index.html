@@ -1245,5 +1245,18 @@ document.addEventListener('DOMContentLoaded',function(){
   }
  });
 });
-</script><script>document.querySelectorAll("a").forEach(a=>{if(a.textContent.includes("دانلود نرم‌افزار")){const b=a.cloneNode();b.href="https://drive.google.com/file/d/1SkrBnn9l0dYTL2dXCctF-63fBmojO1lA/view?usp=drivesdk";b.textContent="دانلود نسخه ویندوز";b.removeAttribute("download");a.after(b)}})</script></body>
+</script><script>document.querySelectorAll("a").forEach(a=>{if(a.textContent.includes("دانلود نرم‌افزار")){const b=a.cloneNode();b.href="https://drive.google.com/file/d/1SkrBnn9l0dYTL2dXCctF-63fBmojO1lA/view?usp=drivesdk";b.textContent="دانلود نسخه ویندوز";b.removeAttribute("download");a.after(b)}})</script>
+<div id="dl-choose" hidden style="position:fixed;inset:0;background:rgba(12,15,61,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;border-radius:24px;padding:28px;max-width:420px;width:100%;text-align:center">
+<h3 style="margin:0 0 20px">نسخه خودت را انتخاب کن</h3>
+<div style="display:flex;gap:16px;justify-content:center">
+<a href="https://beshnevis-downloads.s3.ir-central1.arvanstorage.ir/beshnevis-5.9.4-test.apk" style="flex:1;border:2px solid #3DDC84;border-radius:18px;padding:20px;text-decoration:none;color:#0C0F3D"><img src="https://cdn.simpleicons.org/android/3DDC84" width="64" height="64" alt="اندروید"><div style="font-weight:800;margin-top:10px">اندروید</div></a>
+<a href="https://drive.google.com/file/d/1SkrBnn9l0dYTL2dXCctF-63fBmojO1lA/view?usp=drivesdk" style="flex:1;border:2px solid #0078D4;border-radius:18px;padding:20px;text-decoration:none;color:#0C0F3D"><img src="https://cdn.simpleicons.org/windows/0078D4" width="64" height="64" alt="ویندوز"><div style="font-weight:800;margin-top:10px">ویندوز</div></a>
+</div>
+<button onclick="document.getElementById('dl-choose').hidden=true" style="margin-top:18px;background:none;border:0;color:#666;cursor:pointer">بستن</button>
+</div></div>
+<script>
+document.querySelectorAll('a').forEach(a=>{if(/دانلود نرم‌افزار|دانلود نسخه ویندوز|دانلود نرم افزار/.test(a.textContent)&&!a.closest('#dl-choose')){a.addEventListener('click',e=>{e.preventDefault();document.getElementById('dl-choose').hidden=false})}});
+</script>
+</body>
 </html>
