@@ -1256,7 +1256,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <button onclick="document.getElementById('dl-choose').hidden=true" style="margin-top:18px;background:none;border:0;color:#666;cursor:pointer">بستن</button>
 </div></div>
 <script>
-document.querySelectorAll('a').forEach(a=>{if(/دانلود نرم‌افزار|دانلود نسخه ویندوز|دانلود نرم افزار/.test(a.textContent)&&!a.closest('#dl-choose')){a.addEventListener('click',e=>{e.preventDefault();document.getElementById('dl-choose').hidden=false})}});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.textContent.includes('دانلود')&&!a.closest('#dl-choose')){e.preventDefault();document.getElementById('dl-choose').hidden=false}},true);
 </script>
 </body>
 </html>
